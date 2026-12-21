@@ -24,7 +24,12 @@
   .card p { color: var(--muted); font-size: 15px; }
   .tag { font-size: 13px; color: var(--gold); font-weight: 700; }
   .go { margin-top: 18px; font-weight: 700; color: var(--gold); }
-  .soon { opacity: .5; pointer-events: none; }
+  .cta { display: inline-flex; align-items: center; height: 52px; padding: 0 26px; margin-top: 26px; border-radius: 999px; background: var(--gold); color: var(--ink); font-weight: 700; text-decoration: none; transition: background .2s; }
+  .cta:hover { background: #E2BC66; }
+  .end { margin-top: 56px; padding: 30px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
+  .end h2 { font-family: 'Secular One', sans-serif; font-weight: 400; font-size: 28px; }
+  .end p { color: var(--muted); margin-top: 6px; }
+  .end .cta { margin-top: 18px; }
   ul { list-style: none; margin-top: 48px; display: grid; gap: 10px; color: var(--muted); }
   li::before { content: "✓"; color: var(--gold); margin-left: 10px; font-weight: 700; }
 </style>
@@ -34,6 +39,7 @@
     <div class="eyebrow">תיק עבודות</div>
     <h1>דפי נחיתה לעסקים קטנים</h1>
     <p class="lead">אתר מהיר ונקי לעסק שלך: לקוחות מוצאים אותך, רואים מחירים ושעות, ופונים אליך בוואטסאפ בלחיצה אחת.</p>
+    <a class="cta" href="request/">רוצים אתר לעסק? למילוי שאלון קצר ←</a>
 
     <div class="grid">
       <a class="card" href="barbershop/">
@@ -62,6 +68,12 @@
       <li>ניווט בוויז ובגוגל מפות בלחיצה</li>
       <li>אחסון בחינם, ועדכונים מהירים כשמשהו משתנה</li>
     </ul>
+
+    <section class="end">
+      <h2>רוצים אתר כזה לעסק שלכם?</h2>
+      <p>ממלאים שאלון של 5 דקות על העסק, ואחזור אליכם עם הצעה ודמו ראשון. בלי התחייבות.</p>
+      <a class="cta" href="request/">למילוי השאלון ←</a>
+    </section>
   </main>
 </body>
 </html>

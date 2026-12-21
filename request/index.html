@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שאלון לבניית אתר · דפי נחיתה לעסקים קטנים</title>
+<meta name="description" content="ממלאים שאלון קצר על העסק, ומקבלים הצעה ודמו של אתר מותאם.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0E0F11; --surface: #16181C; --surface-2: #1D2025; --line: #2A2E36;
+    --text: #F3EEE6; --muted: #A9A49B; --gold: #D4A84B; --gold-2: #E2BC66; --ink: #17120A;
+    --err: #F08A7E; --ok: #7FD49B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: 'Heebo', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
+  a { color: inherit; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+  .back { display: inline-flex; gap: 6px; color: var(--muted); text-decoration: none; font-size: 15px; }
+  .back:hover { color: var(--gold); }
+  .eyebrow { color: var(--gold); font-weight: 700; font-size: 14px; letter-spacing: .06em; margin-top: 36px; }
+  h1 { font-family: 'Secular One', sans-serif; font-weight: 400; font-size: clamp(34px, 6vw, 52px); line-height: 1.1; margin: 10px 0 14px; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 600px; }
+  .perks { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: 14px; color: var(--muted); }
+  .perks span::before { content: "✓"; color: var(--gold); font-weight: 700; margin-left: 6px; }
+
+  .testmode { margin-top: 24px; padding: 12px 16px; border-radius: 12px; border: 1px dashed var(--gold); color: var(--gold); font-size: 14px; }
+
+  .card { margin-top: 32px; padding: 30px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+
+  .stepper { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 26px; }
+  .stepper li { display: grid; gap: 8px; font-size: 13px; color: var(--muted); text-align: center; }
+  .stepper li::before { content: ""; height: 5px; border-radius: 999px; background: var(--line); transition: background .25s; }
+  .stepper li.is-done::before, .stepper li.is-current::before { background: var(--gold); }
+  .stepper li.is-current { color: var(--text); font-weight: 700; }
+
+  .step-title { font-family: 'Secular One', sans-serif; font-weight: 400; font-size: 28px; line-height: 1.2; }
+  .step-sub { color: var(--muted); font-size: 15px; margin: 4px 0 22px; }
+  .fields { display: grid; gap: 18px; }
+  .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+  .field { display: grid; gap: 7px; min-width: 0; }
+  .lbl { font-size: 15px; font-weight: 500; }
+  .lbl .opt { color: var(--muted); font-weight: 400; font-size: 13px; }
+  .lbl .req { color: var(--gold); }
+  .hint { font-size: 13px; color: var(--muted); }
+  input[type=text], input[type=tel], input[type=email], input[type=url], textarea {
+    width: 100%; padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); font-size: 16px; }
+  input[type=text], input[type=tel], input[type=email], input[type=url] { height: 52px; }
+  textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
+  input:focus, textarea:focus { outline: none; border-color: var(--gold); }
+  ::placeholder { color: #6C6A66; }
+  .invalid { border-color: var(--err) !important; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chip span { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--bg); cursor: pointer; font-size: 15px; transition: border-color .15s, background .15s; }
+  .chip span:hover { border-color: var(--muted); }
+  .chip input[type=checkbox] + span::before { content: ""; width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--muted); flex: none; }
+  .chip input:checked + span { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 700; }
+  .chip input[type=checkbox]:checked + span::before { border-color: var(--ink); background: var(--ink); box-shadow: inset 0 0 0 2px var(--gold); }
+  .chip input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .chips.invalid { border: 0 !important; }
+  .chips.invalid .chip span { border-color: var(--err); }
+
+  .demos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .demo-opt { position: relative; }
+  .demo-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .demo-opt .box { display: grid; gap: 2px; height: 100%; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--bg); cursor: pointer; transition: border-color .15s; }
+  .demo-opt .box:hover { border-color: var(--muted); }
+  .demo-opt input:checked + .box { border-color: var(--gold); background: rgba(212, 168, 75, 0.08); }
+  .demo-opt input:focus-visible + .box { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .demo-opt strong { font-size: 16px; }
+  .demo-opt small { color: var(--muted); font-size: 13px; }
+  .demo-opt a { font-size: 13px; color: var(--gold); text-decoration: none; justify-self: start; margin-top: 4px; }
+  .demo-opt a:hover { text-decoration: underline; }
+  .demos.invalid .box { border-color: var(--err); }
+
+  .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); cursor: pointer; }
+  .consent input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--gold); flex: none; }
+  .consent.invalid { color: var(--err); }
+
+  .review { display: grid; gap: 14px; }
+  .rv { border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; background: var(--bg); }
+  .rv-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .rv-head h3 { font-size: 16px; }
+  .link { background: none; border: 0; color: var(--gold); font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .rv dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; font-size: 14px; }
+  .rv dt { color: var(--muted); }
+  .rv dd { white-space: pre-line; overflow-wrap: anywhere; }
+  .rv dd.empty { color: #6C6A66; }
+
+  .err { color: var(--err); font-size: 14px; font-weight: 500; margin-top: 18px; }
+  .err:empty { display: none; }
+  .actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 26px; border-radius: 999px; border: 1.5px solid transparent; font-weight: 700; font-size: 16px; cursor: pointer; white-space: nowrap; transition: background .2s, border-color .2s; text-decoration: none; }
+  .btn-gold { background: var(--gold); color: var(--ink); margin-inline-start: auto; }
+  .btn-gold:hover { background: var(--gold-2); }
+  .btn-gold[disabled] { opacity: .6; cursor: wait; }
+  .btn-ghost { border-color: var(--line); background: none; }
+  .btn-ghost:hover { border-color: var(--muted); }
+  .privacy { margin-top: 16px; font-size: 13px; color: var(--muted); text-align: center; }
+
+  .done { text-align: center; padding: 44px 30px; }
+  .done-mark { width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center; background: rgba(127, 212, 155, 0.12); color: var(--ok); font-size: 34px; font-weight: 700; }
+  .done h2 { font-family: 'Secular One', sans-serif; font-weight: 400; font-size: 32px; }
+  .done p { color: var(--muted); margin-top: 8px; }
+  .req-id { display: inline-block; margin-top: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); font-weight: 700; direction: ltr; }
+  .done .actions { justify-content: center; }
+
+  /* שדה מלכודת לבוטים: מוסתר בלי להזיז אותו מחוץ לדף (בדף מימין לשמאל זה יוצר גלילה לצדדים) */
+  .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (max-width: 600px) {
+    .wrap { padding-top: 24px; }
+    .card { padding: 22px 18px; border-radius: 18px; }
+    .row2, .demos { grid-template-columns: minmax(0, 1fr); }
+    .stepper li { font-size: 0; gap: 0; }
+    .stepper li.is-current { font-size: 12px; gap: 6px; }
+    .step-title { font-size: 25px; }
+    .rv dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .rv dd { margin-bottom: 8px; }
+    .btn { padding: 0 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="../">→ לתיק העבודות</a>
+  <div class="eyebrow">שאלון לבניית אתר</div>
+  <h1>בואו נבנה אתר לעסק שלכם</h1>
+  <p class="lead">כמה שאלות על העסק ועל מה שאתם צריכים. אחרי שתשלחו, אחזור אליכם עם הצעה ועם דמו ראשון של האתר.</p>
+  <div class="perks"><span>לוקח בערך 5 דקות</span><span>בלי התחייבות</span><span data-bind="replyTime"></span></div>
+  <div class="testmode" data-testmode hidden>מצב בדיקה: הטופס עוד לא מחובר למייל, ובקשות לא נשלחות לשום מקום.</div>
+
+  <form class="card" id="req" novalidate>
+    <ol class="stepper" aria-hidden="true">
+      <li>העסק</li><li>האתר</li><li>תוכן</li><li>פרטי קשר</li><li>שליחה</li>
+    </ol>
+
+    <!-- שלב 1: העסק -->
+    <section class="step" data-step="0">
+      <h2 class="step-title" tabindex="-1">ספרו לי על העסק</h2>
+      <p class="step-sub">שלב 1 מתוך 5</p>
+      <div class="fields">
+        <div class="row2">
+          <div class="field"><label class="lbl" for="businessName">שם העסק <span class="req">*</span></label><input type="text" id="businessName" name="businessName" autocomplete="organization" placeholder="למשל: מספרת דוד"></div>
+          <div class="field"><label class="lbl" for="city">עיר <span class="req">*</span></label><input type="text" id="city" name="city" autocomplete="address-level2" placeholder="איפה העסק נמצא?"></div>
+        </div>
+        <div class="field" role="group" aria-labelledby="l-type">
+          <span class="lbl" id="l-type">סוג העסק <span class="req">*</span></span>
+          <div class="chips" data-group="businessType">
+            <label class="chip"><input type="radio" name="businessType" value="מספרה, ציפורניים או קוסמטיקה"><span>מספרה, ציפורניים או קוסמטיקה</span></label>
+            <label class="chip"><input type="radio" name="businessType" value="מסעדה, פיצרייה או בית קפה"><span>מסעדה, פיצרייה או בית קפה</span></label>
+            <label class="chip"><input type="radio" name="businessType" value="מאמן או סטודיו"><span>מאמן או סטודיו</span></label>
+            <label class="chip"><input type="radio" name="businessType" value="קליניקה או מטפל"><span>קליניקה או מטפל</span></label>
+            <label class="chip"><input type="radio" name="businessType" value="חנות"><span>חנות</span></label>
+            <label class="chip"><input type="radio" name="businessType" value="בעל מקצוע (חשמלאי, אינסטלטור...)"><span>בעל מקצוע (חשמלאי, אינסטלטור...)</span></label>
+            <label class="chip"><input type="radio" name="businessType" value="אחר"><span>אחר</span></label>
+          </div>
+        </div>
+        <div class="field"><label class="lbl" for="description">מה מיוחד בעסק שלכם? <span class="opt">(לא חובה)</span></label><textarea id="description" name="description" placeholder="משפט או שניים. למשל: מספרה שכונתית כבר 15 שנה, מתמחים בפיידים ובזקנים."></textarea></div>
+      </div>
+    </section>
+
+    <!-- שלב 2: האתר -->
+    <section class="step" data-step="1" hidden>
+      <h2 class="step-title" tabindex="-1">איזה אתר אתם רוצים?</h2>
+      <p class="step-sub">שלב 2 מתוך 5</p>
+      <div class="fields">
+        <div class="field" role="group" aria-labelledby="l-demo">
+          <span class="lbl" id="l-demo">איזו דוגמה הכי קרובה למה שאתם רוצים? <span class="req">*</span></span>
+          <div class="demos" data-group="closestDemo" data-demos></div>
+        </div>
+        <div class="field" role="group" aria-labelledby="l-feat">
+          <span class="lbl" id="l-feat">מה חשוב שיהיה באתר? <span class="opt">(אפשר לבחור כמה)</span></span>
+          <div class="chips" data-features></div>
+        </div>
+        <div class="field" role="group" aria-labelledby="l-style">
+          <span class="lbl" id="l-style">איזה סגנון מתאים לעסק?</span>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="style" value="כהה ויוקרתי"><span>כהה ויוקרתי</span></label>
+            <label class="chip"><input type="radio" name="style" value="בהיר ונקי"><span>בהיר ונקי</span></label>
+            <label class="chip"><input type="radio" name="style" value="צבעוני ושמח"><span>צבעוני ושמח</span></label>
+            <label class="chip"><input type="radio" name="style" value="ספורטיבי ואנרגטי"><span>ספורטיבי ואנרגטי</span></label>
+            <label class="chip"><input type="radio" name="style" value="לא משנה לי" checked><span>לא משנה לי</span></label>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field" role="group" aria-labelledby="l-logo">
+            <span class="lbl" id="l-logo">יש לעסק לוגו?</span>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="logo" value="יש לוגו"><span>יש</span></label>
+              <label class="chip"><input type="radio" name="logo" value="אין לוגו"><span>אין</span></label>
+            </div>
+          </div>
+          <div class="field" role="group" aria-labelledby="l-photos">
+            <span class="lbl" id="l-photos">יש תמונות של העסק?</span>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="photos" value="יש תמונות"><span>יש</span></label>
+              <label class="chip"><input type="radio" name="photos" value="אין תמונות"><span>אין</span></label>
+              <label class="chip"><input type="radio" name="photos" value="אצלם בקרוב"><span>אצלם בקרוב</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="field"><label class="lbl" for="colors">צבעים של העסק <span class="opt">(לא חובה)</span></label><input type="text" id="colors" name="colors" placeholder="למשל: שחור וזהב, כמו השלט בחנות"></div>
+      </div>
+    </section>
+
+    <!-- שלב 3: תוכן -->
+    <section class="step" data-step="2" hidden>
+      <h2 class="step-title" tabindex="-1">מה יופיע באתר?</h2>
+      <p class="step-sub">שלב 3 מתוך 5 · הכול כאן לא חובה. מה שלא תמלאו עכשיו, נשלים יחד אחר כך.</p>
+      <div class="fields">
+        <div class="row2">
+          <div class="field"><label class="lbl" for="businessPhone">טלפון העסק / וואטסאפ</label><input type="tel" id="businessPhone" name="businessPhone" inputmode="tel" placeholder="05X-XXXXXXX"><span class="hint">המספר שלקוחות יפנו אליו מהאתר</span></div>
+          <div class="field"><label class="lbl" for="address">כתובת העסק</label><input type="text" id="address" name="address" autocomplete="street-address" placeholder="רחוב ומספר"><span class="hint">אם אין כתובת לקהל, אפשר לדלג</span></div>
+        </div>
+        <div class="field"><label class="lbl" for="hours">שעות פתיחה</label><textarea id="hours" name="hours" placeholder="א׳–ה׳ 09:00–20:00&#10;ו׳ 08:00–14:00&#10;שבת סגור"></textarea></div>
+        <div class="field"><label class="lbl" for="services">שירותים, מוצרים או תפריט, עם מחירים</label><textarea id="services" name="services" style="min-height:130px" placeholder="שורה לכל אחד, למשל:&#10;תספורת גבר – 70&#10;תספורת + זקן – 100"></textarea></div>
+        <div class="row2">
+          <div class="field"><label class="lbl" for="social">אינסטגרם / פייסבוק / טיקטוק</label><input type="text" id="social" name="social" dir="auto" placeholder="שם משתמש או קישור"></div>
+          <div class="field"><label class="lbl" for="currentSite">יש כבר אתר?</label><input type="text" id="currentSite" name="currentSite" dir="auto" placeholder="קישור לאתר הקיים, אם יש"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- שלב 4: פרטי קשר -->
+    <section class="step" data-step="3" hidden>
+      <h2 class="step-title" tabindex="-1">איך חוזרים אליכם?</h2>
+      <p class="step-sub">שלב 4 מתוך 5</p>
+      <div class="fields">
+        <div class="row2">
+          <div class="field"><label class="lbl" for="contactName">שם מלא <span class="req">*</span></label><input type="text" id="contactName" name="contactName" autocomplete="name" placeholder="איך קוראים לך?"></div>
+          <div class="field"><label class="lbl" for="contactPhone">טלפון <span class="req">*</span></label><input type="tel" id="contactPhone" name="contactPhone" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX"></div>
+        </div>
+        <div class="field"><label class="lbl" for="contactEmail">אימייל <span class="opt" data-email-opt>(לא חובה)</span></label><input type="email" id="contactEmail" name="contactEmail" autocomplete="email" dir="ltr" style="text-align:right" placeholder="name@example.com"></div>
+        <div class="field" role="group" aria-labelledby="l-pref">
+          <span class="lbl" id="l-pref">איך הכי נוח שאחזור אליכם?</span>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="preferred" value="וואטסאפ" checked><span>וואטסאפ</span></label>
+            <label class="chip"><input type="radio" name="preferred" value="שיחת טלפון"><span>שיחת טלפון</span></label>
+            <label class="chip"><input type="radio" name="preferred" value="מייל"><span>מייל</span></label>
+          </div>
+        </div>
+        <div class="field" role="group" aria-labelledby="l-pkg">
+          <span class="lbl" id="l-pkg">איזה סוג אתר מתאים לכם?</span>
+          <div class="demos" data-packages></div>
+        </div>
+        <div class="field" role="group" aria-labelledby="l-time">
+          <span class="lbl" id="l-time">מתי תרצו שהאתר יעלה?</span>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="timing" value="כמה שיותר מהר"><span>כמה שיותר מהר</span></label>
+            <label class="chip"><input type="radio" name="timing" value="תוך חודש"><span>תוך חודש</span></label>
+            <label class="chip"><input type="radio" name="timing" value="בלי לחץ" checked><span>בלי לחץ</span></label>
+          </div>
+        </div>
+        <div class="field"><label class="lbl" for="notes">עוד משהו שחשוב לדעת? <span class="opt">(לא חובה)</span></label><textarea id="notes" name="notes" placeholder="רעיונות, אתרים שאתם אוהבים, שאלות..."></textarea></div>
+      </div>
+    </section>
+
+    <!-- שלב 5: סיכום -->
+    <section class="step" data-step="4" hidden>
+      <h2 class="step-title" tabindex="-1">הכול נכון?</h2>
+      <p class="step-sub">שלב 5 מתוך 5 · בודקים ושולחים</p>
+      <div class="review" data-review></div>
+      <label class="consent" style="margin-top:20px"><input type="checkbox" name="consent" id="consent"><span>אני מאשר/ת שהפרטים יישלחו כדי שיחזרו אליי לגבי בניית אתר. הם לא יועברו לאף אחד אחר.</span></label>
+    </section>
+
+    <label class="hp" aria-hidden="true">אל תסמנו <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+
+    <p class="err" id="err" role="alert"></p>
+    <div class="actions">
+      <button class="btn btn-ghost" type="button" data-back hidden>חזרה</button>
+      <button class="btn btn-gold" type="button" data-next>המשך</button>
+      <button class="btn btn-gold" type="submit" data-send hidden>שליחת הבקשה</button>
+    </div>
+    <p class="privacy">ההתקדמות נשמרת בדפדפן שלכם, אז אפשר לסגור ולחזור אחר כך.</p>
+  </form>
+
+  <section class="card done" data-done hidden tabindex="-1" aria-live="polite">
+    <div class="done-mark" aria-hidden="true">✓</div>
+    <h2>הבקשה נשלחה!</h2>
+    <p data-done-text></p>
+    <div class="req-id" data-done-id></div>
+    <p data-done-test hidden style="color:var(--gold)">(מצב בדיקה: שום דבר לא נשלח באמת)</p>
+    <div class="actions"><a class="btn btn-ghost" href="../">חזרה לתיק העבודות</a><button class="btn btn-ghost" type="button" data-again>בקשה נוספת</button></div>
+  </section>
+</main>
+
+<script>
+/* ================================================================
+   הגדרות. כדי שהבקשות יגיעו למייל:
+   1. נכנסים ל-web3forms.com, כותבים את המייל שאליו הבקשות יגיעו,
+      ומקבלים במייל מפתח גישה (Access Key).
+   2. מדביקים אותו ב-accessKey למטה.
+   כל עוד accessKey ריק, הטופס במצב בדיקה ולא שולח כלום.
+   המפתח לא חושף את כתובת המייל, אז מותר שיופיע בקוד הגלוי.
+   ================================================================ */
+const CONFIG = {
+  accessKey: "",
+  endpoint: "https://api.web3forms.com/submit",
+  fromName: "שאלון בניית אתרים",
+  replyTime: "חוזרים אליכם בדרך כלל תוך יומיים",
+  draftKey: "site-request-draft-v1",
+  demos: [
+    { id: "barbershop", name: "מספרה", desc: "מחירון, שעות, קביעת תור בוואטסאפ", url: "../barbershop/" },
+    { id: "pizzeria", name: "פיצרייה", desc: "תפריט, סל הזמנה, משלוח או איסוף", url: "../pizzeria/" },
+    { id: "trainer", name: "מאמן כושר", desc: "מסלולים, שאלון, מערכת שעות", url: "../trainer/" },
+    { id: "other", name: "משהו אחר", desc: "נבנה יחד משהו שמתאים לעסק" }
+  ],
+  features: [
+    "קביעת תור או הזמנה בוואטסאפ", "מחירון או תפריט", "הזמנות עם סל קניות", "שעות פתיחה ו\"פתוח עכשיו\"",
+    "ניווט בוויז ובגוגל מפות", "גלריית תמונות", "המלצות של לקוחות", "שאלות נפוצות", "טופס יצירת קשר", "קישורים לרשתות החברתיות"
+  ],
+  packages: [
+    { id: "basic", name: "דף בסיס", desc: "דף אחד: פרטים, מחירון, שעות, וואטסאפ וניווט" },
+    { id: "plus", name: "דף פלוס", desc: "עם הזמנות, סל, שאלון או טופס מתקדם" },
+    { id: "unsure", name: "עוד לא יודע/ת", desc: "נחליט יחד אחרי שיחה קצרה" }
+  ]
+};
+
+const SECTIONS = ["העסק", "האתר", "תוכן", "פרטי קשר"];
+// סדר השדות במייל ובסיכום. step = באיזה שלב השדה נמצא
+const FIELDS = [
+  { step: 0, name: "businessName", label: "שם העסק" },
+  { step: 0, name: "businessType", label: "סוג העסק" },
+  { step: 0, name: "city", label: "עיר" },
+  { step: 0, name: "description", label: "על העסק" },
+  { step: 1, name: "closestDemo", label: "הדוגמה הכי קרובה", map: "demos" },
+  { step: 1, name: "features", label: "מה צריך באתר", multi: true },
+  { step: 1, name: "style", label: "סגנון" },
+  { step: 1, name: "logo", label: "לוגו" },
+  { step: 1, name: "photos", label: "תמונות" },
+  { step: 1, name: "colors", label: "צבעים" },
+  { step: 2, name: "businessPhone", label: "טלפון העסק" },
+  { step: 2, name: "address", label: "כתובת" },
+  { step: 2, name: "hours", label: "שעות פתיחה" },
+  { step: 2, name: "services", label: "שירותים ומחירים" },
+  { step: 2, name: "social", label: "רשתות חברתיות" },
+  { step: 2, name: "currentSite", label: "אתר קיים" },
+  { step: 3, name: "contactName", label: "איש קשר" },
+  { step: 3, name: "contactPhone", label: "טלפון" },
+  { step: 3, name: "contactEmail", label: "אימייל" },
+  { step: 3, name: "preferred", label: "דרך מועדפת לחזור" },
+  { step: 3, name: "package", label: "סוג אתר", map: "packages" },
+  { step: 3, name: "timing", label: "מתי צריך" },
+  { step: 3, name: "notes", label: "הערות" }
+];
+const LAST = 4;
+
+const $  = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const form = $("#req");
+let step = 0;
+
+// ---------- בניית האפשרויות ----------
+function optionCards(name, list, withLinks) {
+  return list.map(o => `
+    <label class="demo-opt"><input type="radio" name="${name}" value="${o.id}"><span class="box">
+      <strong>${esc(o.name)}</strong><small>${esc(o.desc)}</small>
+      ${withLinks && o.url ? `<a href="${o.url}" target="_blank" rel="noopener">לצפייה בדוגמה ↗</a>` : ""}
+    </span></label>`).join("");
+}
+function renderOptions() {
+  $("[data-demos]").innerHTML = optionCards("closestDemo", CONFIG.demos, true);
+  $("[data-packages]").innerHTML = optionCards("package", CONFIG.packages, false);
+  $("[data-features]").innerHTML = CONFIG.features.map(f =>
+    `<label class="chip"><input type="checkbox" name="features" value="${esc(f)}"><span>${esc(f)}</span></label>`).join("");
+  form.querySelector('input[name=package][value=unsure]').checked = true;
+}
+
+// ---------- ערכים ----------
+function values() {
+  const fd = new FormData(form);
+  const v = {};
+  FIELDS.forEach(f => { v[f.name] = f.multi ? fd.getAll(f.name) : String(fd.get(f.name) ?? "").trim(); });
+  return v;
+}
+function display(f, v) {
+  const val = v[f.name];
+  if (f.multi) return val.join(", ");
+  if (f.map) { const o = CONFIG[f.map].find(x => x.id === val); return o ? o.name : ""; }
+  return val;
+}
+const digits = s => s.replace(/\D/g, "");
+const validPhone = s => /^0\d{8,9}$/.test(digits(s));
+const validEmail = s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
+
+// ---------- בדיקות לכל שלב ----------
+function check(n) {
+  const v = values();
+  const problems = [];   // [element, message]
+  const need = (cond, el, msg) => { if (!cond) problems.push([el, msg]); };
+  if (n === 0) {
+    need(v.businessName.length >= 2, $("#businessName"), "נא לכתוב את שם העסק.");
+    need(v.city.length >= 2, $("#city"), "נא לכתוב באיזו עיר העסק.");
+    need(v.businessType, $('[data-group="businessType"]'), "נא לבחור את סוג העסק.");
+  }
+  if (n === 1) need(v.closestDemo, $('[data-group="closestDemo"]'), "נא לבחור את הדוגמה הכי קרובה, או \"משהו אחר\".");
+  if (n === 2) need(!v.businessPhone || validPhone(v.businessPhone), $("#businessPhone"), "טלפון העסק לא נראה תקין: 9 או 10 ספרות שמתחילות ב-0.");
+  if (n === 3) {
+    need(v.contactName.length >= 2, $("#contactName"), "נא לכתוב שם.");
+    need(validPhone(v.contactPhone), $("#contactPhone"), "נא לכתוב טלפון תקין: 9 או 10 ספרות שמתחילות ב-0.");
+    if (v.preferred === "מייל") need(validEmail(v.contactEmail), $("#contactEmail"), "ביקשתם שאחזור אליכם במייל, אז נא לכתוב כתובת מייל תקינה.");
+    else need(!v.contactEmail || validEmail(v.contactEmail), $("#contactEmail"), "כתובת המייל לא נראית תקינה.");
+  }
+  if (n === 4) need($("#consent").checked, $(".consent"), "נא לסמן את האישור כדי לשלוח.");
+  $$(".invalid", form).forEach(el => el.classList.remove("invalid"));
+  problems.forEach(([el]) => el.classList.add("invalid"));
+  $("#err").textContent = problems.map(p => p[1]).join(" ");
+  if (problems.length) {
+    const el = problems[0][0];
+    (el.matches("input, textarea") ? el : el.querySelector("input"))?.focus();
+  }
+  return !problems.length;
+}
+
+// ---------- מעבר בין שלבים ----------
+function show(n, focus = true) {
+  step = n;
+  $$(".step", form).forEach(s => { s.hidden = Number(s.dataset.step) !== n; });
+  $$(".stepper li", form).forEach((li, i) => { li.className = i < n ? "is-done" : i === n ? "is-current" : ""; });
+  $("[data-back]").hidden = n === 0;
+  $("[data-next]").hidden = n === LAST;
+  $("[data-send]").hidden = n !== LAST;
+  $("#err").textContent = "";
+  if (n === LAST) renderReview();
+  if (focus) {
+    form.scrollIntoView({ block: "start" });
+    $(`.step[data-step="${n}"] .step-title`).focus({ preventScroll: true });
+  }
+  saveDraft();
+}
+
+function renderReview() {
+  const v = values();
+  $("[data-review]").innerHTML = SECTIONS.map((title, s) => `
+    <div class="rv">
+      <div class="rv-head"><h3>${title}</h3><button type="button" class="link" data-edit="${s}">עריכה</button></div>
+      <dl>${FIELDS.filter(f => f.step === s).map(f => {
+        const d = display(f, v);
+        return `<dt>${f.label}</dt><dd class="${d ? "" : "empty"}">${d ? esc(d) : "—"}</dd>`;
+      }).join("")}</dl>
+    </div>`).join("");
+}
+
+// ---------- טיוטה בדפדפן ----------
+let saveTimer;
+function saveDraft() {
+  clearTimeout(saveTimer);
+  if (form.hidden) return;   // אחרי שליחה לא שומרים טיוטה
+  try {
+    const v = values();
+    localStorage.setItem(CONFIG.draftKey, JSON.stringify({ step, v }));
+  } catch (e) {}
+}
+function loadDraft() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(CONFIG.draftKey)); } catch (e) {}
+  if (d && d.v) {
+    for (const [name, val] of Object.entries(d.v)) {
+      const els = form.elements[name];
+      if (!els) continue;
+      if (els instanceof RadioNodeList || els.length > 1) {
+        [...els].forEach(el => { if (el.type === "radio" || el.type === "checkbox") el.checked = Array.isArray(val) ? val.includes(el.value) : el.value === val; });
+      } else if (els.type === "checkbox" || els.type === "radio") {
+        els.checked = Array.isArray(val) ? val.includes(els.value) : els.value === val;
+      } else {
+        els.value = val;
+      }
+    }
+  }
+  // קישור מדף דוגמה: ?demo=pizzeria
+  const demo = new URLSearchParams(location.search).get("demo");
+  const radio = demo && form.querySelector(`input[name=closestDemo][value="${CSS.escape(demo)}"]`);
+  if (radio && !(d && d.v && d.v.closestDemo)) radio.checked = true;
+  return d && Number.isInteger(d.step) ? Math.min(d.step, LAST) : 0;
+}
+
+// ---------- שליחה ----------
+function requestId() {
+  const now = new Date();
+  const ymd = now.toISOString().slice(2, 10).replace(/-/g, "");
+  return `REQ-${ymd}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+}
+
+function buildPayload(v, id) {
+  const payload = {
+    access_key: CONFIG.accessKey,
+    subject: `בקשה חדשה לאתר: ${v.businessName} · ${v.city}`,
+    from_name: CONFIG.fromName,
+    botcheck: form.elements.botcheck.checked,
+    "קוד בקשה": id
+  };
+  if (v.contactEmail) payload.email = v.contactEmail;   // כדי שאפשר יהיה לענות ישר מהמייל
+  FIELDS.forEach(f => { payload[f.label] = display(f, v) || "—"; });
+  // הנתונים הגולמיים, בשביל לבנות מהם את האתר
+  payload["נתונים לבנייה (JSON)"] = JSON.stringify({ id, sentAt: new Date().toISOString(), ...v });
+  return payload;
+}
+
+async function submit(e) {
+  e.preventDefault();
+  if (step !== LAST) { next(); return; }
+  if (!check(LAST)) return;
+  const v = values();
+  const id = requestId();
+  const payload = buildPayload(v, id);
+  const btn = $("[data-send]");
+  btn.disabled = true; btn.textContent = "שולח...";
+  try {
+    if (CONFIG.accessKey) {
+      const res = await fetch(CONFIG.endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.message || `HTTP ${res.status}`);
+    } else {
+      console.info("מצב בדיקה: זה מה שהיה נשלח", payload);
+    }
+    done(v, id);
+  } catch (err) {
+    console.error(err);
+    $("#err").textContent = "השליחה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב. הפרטים שמורים, לא צריך למלא מחדש.";
+  } finally {
+    btn.disabled = false; btn.textContent = "שליחת הבקשה";
+  }
+}
+
+function done(v, id) {
+  form.hidden = true;
+  clearTimeout(saveTimer);
+  try { localStorage.removeItem(CONFIG.draftKey); } catch (e) {}
+  const how = { "וואטסאפ": "בוואטסאפ", "שיחת טלפון": "בטלפון", "מייל": "במייל" }[v.preferred] || "";
+  $("[data-done-text]").textContent = `תודה ${v.contactName}! קיבלתי את הפרטים של ${v.businessName}, ואחזור אליכם ${how} עם הצעה ודמו ראשון.`;
+  $("[data-done-id]").textContent = id;
+  $("[data-done-test]").hidden = !!CONFIG.accessKey;
+  const box = $("[data-done]");
+  box.hidden = false;
+  box.scrollIntoView({ block: "start" });
+  box.focus({ preventScroll: true });
+}
+
+function next() { if (check(step)) show(step + 1); }
+
+function wire() {
+  $("[data-next]").addEventListener("click", next);
+  $("[data-back]").addEventListener("click", () => show(step - 1));
+  form.addEventListener("submit", submit);
+  form.addEventListener("click", e => {
+    const b = e.target.closest("[data-edit]");
+    if (b) show(Number(b.dataset.edit));
+  });
+  // Enter בשדה טקסט מתקדם שלב, במקום לשלוח
+  form.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.matches("input[type=text], input[type=tel], input[type=email]")) { e.preventDefault(); next(); }
+  });
+  form.addEventListener("input", e => {
+    e.target.classList?.remove("invalid");
+    e.target.closest(".invalid")?.classList.remove("invalid");
+    clearTimeout(saveTimer); saveTimer = setTimeout(saveDraft, 300);
+  });
+  form.addEventListener("change", e => {
+    if (e.target.name === "preferred") $("[data-email-opt]").textContent = e.target.value === "מייל" ? "" : "(לא חובה)";
+  });
+  $("[data-again]").addEventListener("click", () => {
+    form.reset(); renderOptions();
+    $("[data-email-opt]").textContent = "(לא חובה)";
+    $("[data-done]").hidden = true; form.hidden = false; show(0);
+  });
+}
+
+$$("[data-bind]").forEach(el => { el.textContent = CONFIG[el.dataset.bind] ?? ""; });
+$("[data-testmode]").hidden = !!CONFIG.accessKey;
+renderOptions();
+const startStep = loadDraft();
+wire();
+show(startStep, false);
+</script>
+</body>
+</html>
