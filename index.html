@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תיק עבודות · דפי נחיתה לעסקים קטנים</title>
+<meta name="description" content="דפי נחיתה מהירים לעסקים קטנים: וואטסאפ, שעות פתיחה, ניווט וקביעת תורים.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0E0F11; --surface: #16181C; --line: #2A2E36; --text: #F3EEE6; --muted: #A9A49B; --gold: #D4A84B; --ink: #17120A; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Heebo', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 72px 20px; }
+  .eyebrow { color: var(--gold); font-weight: 700; font-size: 14px; letter-spacing: .06em; }
+  h1 { font-family: 'Secular One', sans-serif; font-weight: 400; font-size: clamp(36px, 6vw, 60px); line-height: 1.1; margin: 12px 0 16px; }
+  .lead { color: var(--muted); font-size: 19px; max-width: 600px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-top: 48px; }
+  .card { display: block; padding: 26px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); color: inherit; text-decoration: none; transition: border-color .2s, transform .2s; }
+  .card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .card h2 { font-size: 22px; margin: 6px 0; }
+  .card p { color: var(--muted); font-size: 15px; }
+  .tag { font-size: 13px; color: var(--gold); font-weight: 700; }
+  .go { margin-top: 18px; font-weight: 700; color: var(--gold); }
+  .soon { opacity: .5; pointer-events: none; }
+  ul { list-style: none; margin-top: 48px; display: grid; gap: 10px; color: var(--muted); }
+  li::before { content: "✓"; color: var(--gold); margin-left: 10px; font-weight: 700; }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="eyebrow">תיק עבודות</div>
+    <h1>דפי נחיתה לעסקים קטנים</h1>
+    <p class="lead">אתר מהיר ונקי לעסק שלך: לקוחות מוצאים אותך, רואים מחירים ושעות, ופונים אליך בוואטסאפ בלחיצה אחת.</p>
+
+    <div class="grid">
+      <a class="card" href="barbershop/">
+        <div class="tag">דוגמה</div>
+        <h2>מספרת גברים</h2>
+        <p>מחירון, "פתוח עכשיו", ניווט, וטופס קביעת תור שנשלח לוואטסאפ.</p>
+        <div class="go">לצפייה ←</div>
+      </a>
+      <div class="card soon" aria-disabled="true">
+        <div class="tag">בקרוב</div>
+        <h2>פיצרייה</h2>
+        <p>תפריט, הזמנה בוואטסאפ ומשלוחים.</p>
+      </div>
+      <div class="card soon" aria-disabled="true">
+        <div class="tag">בקרוב</div>
+        <h2>מאמן כושר</h2>
+        <p>תוכניות אימון, המלצות ושיעור ניסיון.</p>
+      </div>
+    </div>
+
+    <ul>
+      <li>מותאם לטלפון: כפתורי וואטסאפ וחיוג תמיד בהישג יד</li>
+      <li>שעות פתיחה וסטטוס "פתוח עכשיו" שמתעדכנים לבד</li>
+      <li>ניווט בוויז ובגוגל מפות בלחיצה</li>
+      <li>אחסון בחינם, ועדכונים מהירים כשמשהו משתנה</li>
+    </ul>
+  </main>
+</body>
+</html>
