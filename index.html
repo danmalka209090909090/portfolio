@@ -131,6 +131,28 @@
   .feature h3 { font-size: 18px; margin-bottom: 4px; }
   .feature p { color: var(--muted); font-size: 15px; }
 
+  /* מחירים */
+  .launch { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(127, 212, 155, 0.12); color: var(--green); font-size: 14px; font-weight: 700; }
+  .prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .price { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 30px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+  .price.hot { border-color: var(--gold); background: linear-gradient(180deg, rgba(212, 168, 75, 0.09), var(--surface) 55%); }
+  .price .badge { position: absolute; top: 24px; left: 24px; padding: 4px 12px; border-radius: 999px; background: var(--gold); color: var(--ink); font-size: 12px; font-weight: 800; }
+  .price h3 { font-size: 22px; }
+  .price .desc { color: var(--muted); font-size: 15px; }
+  .amount { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; }
+  .amount strong { font-size: 54px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+  .amount .cur { font-size: 22px; font-weight: 700; }
+  .amount s { color: var(--muted); font-size: 16px; }
+  .unit { color: var(--muted); font-size: 14px; }
+  .incl { list-style: none; display: grid; gap: 9px; margin: 12px 0 16px; flex: 1; }
+  .incl li { display: flex; gap: 10px; font-size: 15px; }
+  .incl li::before { content: "✓"; color: var(--gold); font-weight: 800; }
+  .price .btn { width: 100%; }
+  .price-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+  .price-notes div { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--muted); }
+  .price-notes b { color: var(--text); display: block; font-size: 15px; }
+  .price-notes .n-ic { width: 32px; height: 32px; flex: none; border-radius: 10px; display: grid; place-items: center; background: var(--surface-2); color: var(--gold); font-weight: 800; }
+
   /* עלינו */
   .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
   .about h2 { font-size: clamp(34px, 5vw, 50px); margin: 10px 0 18px; }
@@ -177,6 +199,7 @@
     .works { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin: 0 auto; }
     .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .prices, .price-notes { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-inline: auto; }
   }
   @media (max-width: 860px) {
     .links, .nav-cta { display: none; }
@@ -226,6 +249,7 @@
     <nav class="links" aria-label="ניווט ראשי">
       <a href="#work">עבודות</a>
       <a href="#how">איך זה עובד</a>
+      <a href="#pricing">מחירים</a>
       <a href="#about">עלינו</a>
       <a href="#faq">שאלות</a>
     </nav>
@@ -349,7 +373,64 @@
     </div>
   </section>
 
-  <section id="about" class="alt">
+  <section id="pricing" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">מחירים</span><h2 class="display">פשוט, ברור, בלי הפתעות</h2></div>
+        <span class="launch">● מחירי השקה ל-5 הלקוחות הראשונים</span>
+      </div>
+      <div class="prices">
+        <article class="price">
+          <h3>דף בסיס</h3>
+          <p class="desc">כל מה שעסק צריך כדי שימצאו אותו ויפנו אליו.</p>
+          <div class="amount"><strong>250</strong><span class="cur">₪</span><s aria-label="מחיר רגיל 400 שקל">400 ₪</s></div>
+          <div class="unit">תשלום חד-פעמי</div>
+          <ul class="incl">
+            <li>דף אחד, מותאם לטלפון</li>
+            <li>מחירון או רשימת שירותים</li>
+            <li>שעות פתיחה ו"פתוח עכשיו"</li>
+            <li>וואטסאפ, חיוג וניווט בלחיצה</li>
+            <li>מוכן לגוגל</li>
+          </ul>
+          <a class="btn btn-ghost" href="request/">לשאלון ←</a>
+        </article>
+        <article class="price hot">
+          <span class="badge">מומלץ</span>
+          <h3>דף פלוס</h3>
+          <p class="desc">לעסק שרוצה לקבל הזמנות ותורים ישר מהאתר.</p>
+          <div class="amount"><strong>450</strong><span class="cur">₪</span><s aria-label="מחיר רגיל 700 שקל">700 ₪</s></div>
+          <div class="unit">תשלום חד-פעמי</div>
+          <ul class="incl">
+            <li>כל מה שיש בדף בסיס</li>
+            <li>הזמנות עם סל, או קביעת תור מתקדמת</li>
+            <li>שאלון או טופס שנשלח לוואטסאפ</li>
+            <li>מבצעים ומחירים שמתעדכנים לבד</li>
+            <li>תפריט או מחירון מלא לפי קטגוריות</li>
+          </ul>
+          <a class="btn btn-gold" href="request/">לשאלון ←</a>
+        </article>
+        <article class="price">
+          <h3>מנוי עדכונים</h3>
+          <p class="desc">אחרי שהאתר באוויר: אנחנו דואגים שהוא תמיד מעודכן.</p>
+          <div class="amount"><strong>69</strong><span class="cur">₪</span></div>
+          <div class="unit">לחודש · לא חובה · מבטלים מתי שרוצים</div>
+          <ul class="incl">
+            <li>עד 3 עדכונים בחודש</li>
+            <li>מחירים, שעות, תמונות ומבצעים</li>
+            <li>שולחים הודעה, ואנחנו מעדכנים</li>
+          </ul>
+          <a class="btn btn-ghost" href="request/">לשאלון ←</a>
+        </article>
+      </div>
+      <div class="price-notes">
+        <div><span class="n-ic">1</span><span><b>הדמו בחינם</b>רואים את האתר שלכם לפני שמשלמים שקל.</span></div>
+        <div><span class="n-ic">2</span><span><b>משלמים רק אם אוהבים</b>התשלום רק לפני שהאתר עולה לאוויר.</span></div>
+        <div><span class="n-ic">3</span><span><b>אחסון בחינם</b>דומיין משלכם (לא חובה) בתשלום שנתי נפרד, לפי מחיר הספק.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
     <div class="wrap about">
       <div>
         <span class="eyebrow">עלינו</span>
@@ -390,7 +471,8 @@
     <div class="wrap">
       <div class="sec-head"><div><span class="eyebrow">שאלות נפוצות</span><h2 class="display">לפני שמתחילים</h2></div></div>
       <div class="faq">
-        <details><summary>כמה זה עולה?</summary><p>תלוי במה שהעסק צריך: דף עם מחירון ושעות עולה פחות מאתר עם הזמנות וסל קניות. אחרי השאלון תקבלו הצעת מחיר מסודרת, לפני שמתחילים.</p></details>
+        <details><summary>כמה זה עולה?</summary><p>במחירי ההשקה, דף בסיס עולה 250 ₪ ודף פלוס עם הזמנות או תורים עולה 450 ₪, בתשלום חד-פעמי. מנוי העדכונים (69 ₪ לחודש) לא חובה. אחרי השאלון תקבלו הצעת מחיר מסודרת.</p></details>
+        <details><summary>מה אם הדמו לא מתאים לי?</summary><p>אז לא משלמים כלום. הדמו בחינם, ומשלמים רק אם אוהבים את האתר, לפני שהוא עולה לאוויר.</p></details>
         <details><summary>כמה זמן לוקח?</summary><p>דמו ראשון מגיע בדרך כלל תוך כמה ימים מהשאלון. אחרי שמאשרים ומתקנים יחד, האתר עולה לאוויר.</p></details>
         <details><summary>צריך לשלם על אחסון?</summary><p>לא. האתר מאוחסן בשירות אחסון חינמי, אז אין תשלום חודשי על אחסון. אם תרצו כתובת משלכם (למשל שם-העסק.co.il), צריך לקנות דומיין בתשלום שנתי, ונעזור לכם בזה.</p></details>
         <details><summary>אפשר לעדכן את האתר אחר כך?</summary><p>כן. שולחים לנו מה השתנה, מחיר, שעות או מנה חדשה, ואנחנו מעדכנים.</p></details>
