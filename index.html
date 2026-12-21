@@ -2,78 +2,424 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>תיק עבודות · דפי נחיתה לעסקים קטנים</title>
-<meta name="description" content="דפי נחיתה מהירים לעסקים קטנים: וואטסאפ, שעות פתיחה, ניווט וקביעת תורים.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dan Studio · אתרים לעסקים קטנים</title>
+<meta name="description" content="Dan Studio בונה אתרים מהירים לעסקים קטנים: מחירון או תפריט, שעות פתיחה, ניווט, והזמנות שמגיעות ישר לוואטסאפ. ממלאים שאלון קצר ומקבלים דמו ראשון.">
+<meta property="og:title" content="Dan Studio · אתרים לעסקים קטנים">
+<meta property="og:description" content="אתר שמביא לקוחות לעסק שלכם. ממלאים שאלון של 5 דקות ומקבלים דמו ראשון.">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#0E0F11">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Secular+One&family=Sora:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #0E0F11; --surface: #16181C; --line: #2A2E36; --text: #F3EEE6; --muted: #A9A49B; --gold: #D4A84B; --ink: #17120A; }
+  :root {
+    --bg: #0E0F11; --bg-2: #121418; --surface: #16181C; --surface-2: #1D2025; --line: #2A2E36;
+    --text: #F3EEE6; --muted: #A9A49B; --gold: #D4A84B; --gold-2: #E2BC66; --ink: #17120A; --green: #7FD49B;
+    --header: 70px;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Heebo', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 72px 20px; }
-  .eyebrow { color: var(--gold); font-weight: 700; font-size: 14px; letter-spacing: .06em; }
-  h1 { font-family: 'Secular One', sans-serif; font-weight: 400; font-size: clamp(36px, 6vw, 60px); line-height: 1.1; margin: 12px 0 16px; }
-  .lead { color: var(--muted); font-size: 19px; max-width: 600px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-top: 48px; }
-  .card { display: block; padding: 26px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); color: inherit; text-decoration: none; transition: border-color .2s, transform .2s; }
-  .card:hover { border-color: var(--gold); transform: translateY(-3px); }
-  .card h2 { font-size: 22px; margin: 6px 0; }
-  .card p { color: var(--muted); font-size: 15px; }
-  .tag { font-size: 13px; color: var(--gold); font-weight: 700; }
-  .go { margin-top: 18px; font-weight: 700; color: var(--gold); }
-  .cta { display: inline-flex; align-items: center; height: 52px; padding: 0 26px; margin-top: 26px; border-radius: 999px; background: var(--gold); color: var(--ink); font-weight: 700; text-decoration: none; transition: background .2s; }
-  .cta:hover { background: #E2BC66; }
-  .end { margin-top: 56px; padding: 30px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
-  .end h2 { font-family: 'Secular One', sans-serif; font-weight: 400; font-size: 28px; }
-  .end p { color: var(--muted); margin-top: 6px; }
-  .end .cta { margin-top: 18px; }
-  ul { list-style: none; margin-top: 48px; display: grid; gap: 10px; color: var(--muted); }
-  li::before { content: "✓"; color: var(--gold); margin-left: 10px; font-weight: 700; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { font-family: 'Heebo', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; font-size: 17px; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+  .display { font-family: 'Secular One', 'Heebo', sans-serif; font-weight: 400; line-height: 1.12; }
+  .gold { color: var(--gold); }
+
+  /* לוגו */
+  .logo { display: inline-flex; align-items: center; gap: 10px; direction: ltr; }
+  .logo svg { width: 38px; height: 38px; flex: none; }
+  .logo-text { font-family: 'Sora', 'Segoe UI', sans-serif; font-size: 21px; letter-spacing: -0.01em; white-space: nowrap; }
+  .logo-text b { font-weight: 700; }
+  .logo-text span { font-weight: 400; color: var(--muted); }
+
+  /* כפתורים */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 54px; padding: 0 28px; border-radius: 999px; font-weight: 700; font-size: 16px; border: 1.5px solid transparent; white-space: nowrap; transition: background .2s, border-color .2s, transform .15s; }
+  .btn:active { transform: scale(0.98); }
+  .btn-gold { background: var(--gold); color: var(--ink); }
+  .btn-gold:hover { background: var(--gold-2); }
+  .btn-ghost { border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-sm { height: 44px; padding: 0 20px; font-size: 15px; }
+
+  /* כותרת עליונה */
+  header { position: sticky; top: 0; z-index: 50; background: rgba(14, 15, 17, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .nav { height: var(--header); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .links { display: flex; gap: 28px; font-size: 15px; color: var(--muted); }
+  .links a:hover { color: var(--text); }
+
+  section { padding: 100px 0; scroll-margin-top: var(--header); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); font-weight: 700; font-size: 14px; letter-spacing: .05em; }
+  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px 40px; margin-bottom: 44px; }
+  .sec-head h2 { font-size: clamp(34px, 5vw, 50px); margin-top: 10px; }
+  .sec-head p { color: var(--muted); max-width: 440px; }
+
+  /* פתיח */
+  .hero { position: relative; overflow: hidden; padding: 84px 0 96px; }
+  .hero::before { content: ""; position: absolute; width: 760px; height: 760px; border-radius: 50%; top: -360px; left: -200px; pointer-events: none; background: radial-gradient(circle, rgba(212, 168, 75, 0.14), transparent 65%); }
+  .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(42px, 6.4vw, 74px); margin: 18px 0 20px; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 560px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 40px; }
+  .fact strong { display: block; font-size: 26px; font-weight: 800; line-height: 1.1; }
+  .fact span { font-size: 14px; color: var(--muted); }
+
+  /* איור בפתיח */
+  .art { position: relative; height: 470px; }
+  .mock { position: absolute; inset: 20px 40px 30px 30px; border-radius: 24px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45); overflow: hidden; }
+  .mock-bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--line); direction: ltr; }
+  .mock-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .mock-bar .url { margin-left: 10px; flex: 1; height: 22px; border-radius: 999px; background: var(--bg); font-size: 11px; color: var(--muted); display: flex; align-items: center; padding: 0 12px; font-family: 'Sora', sans-serif; }
+  .mock-body { padding: 26px 26px 0; display: grid; gap: 14px; }
+  .mock-top { display: flex; justify-content: space-between; align-items: center; }
+  .mock-brand { font-family: 'Secular One', sans-serif; font-size: 20px; }
+  .pill-open { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(127, 212, 155, 0.12); color: var(--green); }
+  .pill-open::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+  .mock-title { font-family: 'Secular One', sans-serif; font-size: 34px; line-height: 1.1; }
+  .mock-line { height: 10px; border-radius: 999px; background: var(--line); }
+  .mock-btns { display: flex; gap: 10px; margin-top: 6px; }
+  .mock-btns span { height: 40px; border-radius: 999px; display: inline-flex; align-items: center; padding: 0 18px; font-size: 13px; font-weight: 700; }
+  .mock-btns .a { background: var(--gold); color: var(--ink); }
+  .mock-btns .b { border: 1px solid var(--line); }
+  .mock-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .mock-list div { border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; gap: 4px; font-size: 13px; }
+  .mock-list b { font-size: 14px; }
+  .mock-list .p { color: var(--gold); font-weight: 700; }
+  .float { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); font-size: 14px; font-weight: 500; white-space: nowrap; animation: bob 6s ease-in-out infinite; }
+  .float .ic { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 14px; font-weight: 800; }
+  .f1 { top: 0; right: 0; }
+  .f1 .ic { background: rgba(127, 212, 155, 0.15); color: var(--green); }
+  .f2 { bottom: 70px; left: 0; animation-delay: -2s; }
+  .f2 .ic { background: var(--gold); color: var(--ink); }
+  .f3 { bottom: 0; right: 24px; animation-delay: -4s; }
+  .f3 .ic { background: rgba(255, 255, 255, 0.08); }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+  /* עבודות */
+  .works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .work { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); transition: border-color .2s, transform .2s; }
+  .work:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .work-top { position: relative; height: 340px; overflow: hidden; display: flex; justify-content: center; padding-top: 30px; background: var(--c); }
+  .phone { position: relative; flex: none; width: 250px; height: 500px; border-radius: 36px; padding: 10px; background: #050506; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4); }
+  .phone::after { content: ""; position: absolute; top: 18px; left: 50%; width: 70px; height: 18px; margin-left: -35px; border-radius: 999px; background: #050506; z-index: 2; }
+  .screen { position: relative; width: 230px; height: 480px; border-radius: 27px; overflow: hidden; background: #fff; }
+  .screen iframe { position: absolute; top: 0; left: 0; width: 390px; height: 814px; border: 0; transform: scale(0.5897); transform-origin: 0 0; pointer-events: none; }
+  .work-body { display: flex; flex-direction: column; gap: 6px; padding: 24px 26px 26px; flex: 1; }
+  .tag { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(212, 168, 75, 0.12); color: var(--gold); }
+  .work h3 { font-size: 22px; margin-top: 4px; }
+  .work p { color: var(--muted); font-size: 15px; flex: 1; }
+  .more { margin-top: 12px; color: var(--gold); font-weight: 700; }
+  .work-note { margin-top: 18px; font-size: 14px; color: var(--muted); }
+
+  /* איך זה עובד */
+  .alt { background: var(--bg-2); border-block: 1px solid var(--line); }
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; counter-reset: s; }
+  .steps li { position: relative; padding: 28px 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
+  .num { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--gold); color: var(--ink); font-weight: 800; font-size: 18px; margin-bottom: 18px; }
+  .steps h3 { font-size: 19px; margin-bottom: 6px; }
+  .steps p { color: var(--muted); font-size: 15px; }
+
+  /* מה יש בכל אתר */
+  .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+  .feature { padding: 28px; background: var(--bg); }
+  .feature .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-2); color: var(--gold); margin-bottom: 14px; }
+  .feature .ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .feature h3 { font-size: 18px; margin-bottom: 4px; }
+  .feature p { color: var(--muted); font-size: 15px; }
+
+  /* עלינו */
+  .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .about h2 { font-size: clamp(34px, 5vw, 50px); margin: 10px 0 18px; }
+  .about p { color: var(--muted); margin-bottom: 14px; font-size: 18px; }
+  .about p strong { color: var(--text); font-weight: 700; }
+  .values { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .value { padding: 22px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+  .value b { display: block; font-size: 17px; margin-bottom: 4px; }
+  .value span { color: var(--muted); font-size: 14px; }
+  .value:first-child { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .value:first-child span { color: rgba(23, 18, 10, 0.75); }
+
+  /* שאלון */
+  .quiz-cta { position: relative; overflow: hidden; border-radius: 32px; padding: 64px 56px; background: linear-gradient(135deg, #1D1A12, #16181C 60%); border: 1px solid rgba(212, 168, 75, 0.35); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 40px; align-items: center; }
+  .quiz-cta::after { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; left: -120px; bottom: -220px; background: radial-gradient(circle, rgba(212, 168, 75, 0.22), transparent 65%); pointer-events: none; }
+  .quiz-cta h2 { font-size: clamp(34px, 5vw, 54px); margin: 12px 0 14px; }
+  .quiz-cta p { color: var(--muted); font-size: 18px; max-width: 520px; }
+  .quiz-cta .cta-row { margin-top: 28px; }
+  .q-steps { position: relative; z-index: 1; list-style: none; display: grid; gap: 10px; }
+  .q-steps li { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 14px; background: rgba(14, 15, 17, 0.6); border: 1px solid var(--line); font-weight: 500; }
+  .q-steps li span { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--gold); color: var(--gold); font-size: 13px; font-weight: 800; }
+  .q-steps li small { margin-inline-start: auto; color: var(--muted); font-size: 13px; }
+
+  /* שאלות */
+  .faq { display: grid; gap: 10px; max-width: 860px; }
+  .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 0 22px; }
+  .faq summary { list-style: none; cursor: pointer; padding: 18px 0; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-size: 24px; line-height: 1; color: var(--gold); transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { padding: 0 0 20px; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0 48px; color: var(--muted); font-size: 14px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; }
+  .foot-links { display: flex; gap: 22px; }
+  .foot-links a:hover { color: var(--gold); }
+
+  .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: none; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(14, 15, 17, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
+  .mbar .btn { width: 100%; }
+
+  @media (max-width: 1020px) {
+    .hero-grid, .about, .quiz-cta { grid-template-columns: minmax(0, 1fr); }
+    .art { height: 430px; max-width: 520px; width: 100%; margin: 0 auto; }
+    .works { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin: 0 auto; }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 860px) {
+    .links, .nav-cta { display: none; }
+    section { padding: 72px 0; }
+    .hero { padding: 48px 0 64px; }
+    .quiz-cta { padding: 40px 26px; border-radius: 24px; }
+    .mbar { display: block; }
+    body { padding-bottom: 78px; }
+  }
+  @media (max-width: 600px) {
+    .steps, .features, .values { grid-template-columns: minmax(0, 1fr); }
+    .art { height: 400px; }
+    .mock { inset: 30px 0 40px 0; }
+    .mock-title { font-size: 28px; }
+    .f1 { right: 8px; }
+    .f2 { left: 4px; bottom: 0; }
+    .f3 { display: none; }
+    .facts { gap: 20px; }
+    .cta-row .btn { flex: 1 1 100%; }
+    .lead { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .float { animation: none; }
+    .work, .btn { transition: none; }
+  }
 </style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="eyebrow">תיק עבודות</div>
-    <h1>דפי נחיתה לעסקים קטנים</h1>
-    <p class="lead">אתר מהיר ונקי לעסק שלך: לקוחות מוצאים אותך, רואים מחירים ושעות, ופונים אליך בוואטסאפ בלחיצה אחת.</p>
-    <a class="cta" href="request/">רוצים אתר לעסק? למילוי שאלון קצר ←</a>
 
-    <div class="grid">
-      <a class="card" href="barbershop/">
-        <div class="tag">דוגמה</div>
-        <h2>מספרת גברים</h2>
-        <p>מחירון, "פתוח עכשיו", ניווט, וטופס קביעת תור שנשלח לוואטסאפ.</p>
-        <div class="go">לצפייה ←</div>
-      </a>
-      <a class="card" href="pizzeria/">
-        <div class="tag">דוגמה</div>
-        <h2>פיצרייה</h2>
-        <p>תפריט מלא, סל הזמנה, משלוח או איסוף, והזמנה שנשלחת לוואטסאפ.</p>
-        <div class="go">לצפייה ←</div>
-      </a>
-      <a class="card" href="trainer/">
-        <div class="tag">דוגמה</div>
-        <h2>מאמן כושר</h2>
-        <p>מסלולים ומחירים, שאלון שממליץ על מסלול, מערכת שעות ואימון ניסיון בוואטסאפ.</p>
-        <div class="go">לצפייה ←</div>
-      </a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="16" fill="#D4A84B"/>
+      <path fill="#17120A" fill-rule="evenodd" d="M11 14h14a18 18 0 0 1 0 36H11z M19 22v20h6a10 10 0 0 0 0-20z"/>
+      <circle cx="50" cy="45.5" r="4.5" fill="#17120A"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Dan Studio, לראש הדף">
+      <svg aria-hidden="true"><use href="#mark"/></svg>
+      <span class="logo-text"><b>Dan</b> <span>Studio</span></span>
+    </a>
+    <nav class="links" aria-label="ניווט ראשי">
+      <a href="#work">עבודות</a>
+      <a href="#how">איך זה עובד</a>
+      <a href="#about">עלינו</a>
+      <a href="#faq">שאלות</a>
+    </nav>
+    <a class="btn btn-gold btn-sm nav-cta" href="request/">לשאלון</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">אתרים לעסקים קטנים</span>
+        <h1 class="display">אתר שמביא לקוחות <span class="gold">לעסק שלכם.</span></h1>
+        <p class="lead">אנחנו בונים אתרים מהירים לעסקים קטנים: מחירון או תפריט, שעות פתיחה, ניווט, והזמנות או תורים שמגיעים ישר לוואטסאפ שלכם.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="request/">למילוי השאלון ←</a>
+          <a class="btn btn-ghost" href="#work">לראות דוגמאות</a>
+        </div>
+        <div class="facts">
+          <div class="fact"><strong>5 דק׳</strong><span>למלא את השאלון</span></div>
+          <div class="fact"><strong>דמו</strong><span>לפני שמחליטים</span></div>
+          <div class="fact"><strong>0 ₪</strong><span>אחסון חודשי</span></div>
+        </div>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <div class="mock">
+          <div class="mock-bar"><i></i><i></i><i></i><span class="url">your-business.co.il</span></div>
+          <div class="mock-body">
+            <div class="mock-top"><span class="mock-brand">העסק שלכם</span><span class="pill-open">פתוח עכשיו</span></div>
+            <div class="mock-title">הכי טוב<br>בשכונה.</div>
+            <div class="mock-line" style="width:85%"></div>
+            <div class="mock-line" style="width:60%"></div>
+            <div class="mock-btns"><span class="a">הזמנה בוואטסאפ</span><span class="b">ניווט</span></div>
+            <div class="mock-list">
+              <div><b>שירות ראשון</b><span class="p">70 ₪</span></div>
+              <div><b>שירות שני</b><span class="p">120 ₪</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="float f1"><span class="ic">●</span>פתוח עכשיו · עד 20:00</div>
+        <div class="float f2"><span class="ic">✓</span>הזמנה חדשה בוואטסאפ</div>
+        <div class="float f3"><span class="ic">↗</span>ניווט בוויז בלחיצה</div>
+      </div>
     </div>
+  </section>
 
-    <ul>
-      <li>מותאם לטלפון: כפתורי וואטסאפ וחיוג תמיד בהישג יד</li>
-      <li>שעות פתיחה וסטטוס "פתוח עכשיו" שמתעדכנים לבד</li>
-      <li>ניווט בוויז ובגוגל מפות בלחיצה</li>
-      <li>אחסון בחינם, ועדכונים מהירים כשמשהו משתנה</li>
-    </ul>
+  <section id="work" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">עבודות לדוגמה</span><h2 class="display">ככה זה נראה בטלפון</h2></div>
+        <p>שלושה אתרים שבנינו לעסקים בדויים, כדי להראות מה אפשר לעשות. כל מה שתראו בהם עובד באמת.</p>
+      </div>
+      <div class="works">
+        <a class="work" href="barbershop/">
+          <div class="work-top" style="--c:#1B1712">
+            <div class="phone"><div class="screen"><iframe src="barbershop/" loading="lazy" tabindex="-1" aria-hidden="true" title="תצוגה מקדימה: מספרה"></iframe></div></div>
+          </div>
+          <div class="work-body">
+            <span class="tag">מספרה</span>
+            <h3><bdi>BLADE &amp; CO.</bdi></h3>
+            <p>מחירון, סטטוס "פתוח עכשיו", ניווט, וקביעת תור שנשלחת לוואטסאפ עם יום ושעה.</p>
+            <span class="more">לצפייה באתר ←</span>
+          </div>
+        </a>
+        <a class="work" href="pizzeria/">
+          <div class="work-top" style="--c:#3A1D16">
+            <div class="phone"><div class="screen"><iframe src="pizzeria/" loading="lazy" tabindex="-1" aria-hidden="true" title="תצוגה מקדימה: פיצרייה"></iframe></div></div>
+          </div>
+          <div class="work-body">
+            <span class="tag">פיצרייה</span>
+            <h3>FUMO</h3>
+            <p>תפריט מלא, סל הזמנה, משלוח או איסוף, מבצעים אוטומטיים, והזמנה שנשלחת לוואטסאפ.</p>
+            <span class="more">לצפייה באתר ←</span>
+          </div>
+        </a>
+        <a class="work" href="trainer/">
+          <div class="work-top" style="--c:#1F2410">
+            <div class="phone"><div class="screen"><iframe src="trainer/" loading="lazy" tabindex="-1" aria-hidden="true" title="תצוגה מקדימה: מאמן כושר"></iframe></div></div>
+          </div>
+          <div class="work-body">
+            <span class="tag">מאמן כושר</span>
+            <h3>PULSE</h3>
+            <p>מסלולים ומחירים, שאלון שממליץ על מסלול, מערכת שעות, ואימון ניסיון בוואטסאפ.</p>
+            <span class="more">לצפייה באתר ←</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
 
-    <section class="end">
-      <h2>רוצים אתר כזה לעסק שלכם?</h2>
-      <p>ממלאים שאלון של 5 דקות על העסק, ואחזור אליכם עם הצעה ודמו ראשון. בלי התחייבות.</p>
-      <a class="cta" href="request/">למילוי השאלון ←</a>
-    </section>
-  </main>
+  <section id="how" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">איך זה עובד</span><h2 class="display">מהשאלון לאתר באוויר</h2></div>
+        <p>אתם מספרים לנו על העסק, ואנחנו דואגים לכל השאר. בלי מונחים טכניים ובלי כאב ראש.</p>
+      </div>
+      <ol class="steps">
+        <li><div class="num">1</div><h3>ממלאים שאלון</h3><p>5 דקות על העסק: מה אתם מוכרים, שעות, מחירים ואיך לקוחות פונים אליכם.</p></li>
+        <li><div class="num">2</div><h3>מקבלים דמו</h3><p>אנחנו בונים דמו ראשון של האתר ושולחים לכם לראות, לפני שמחליטים משהו.</p></li>
+        <li><div class="num">3</div><h3>משפרים יחד</h3><p>מתקנים טקסטים, צבעים ותמונות עד שהאתר נראה בדיוק כמו שאתם רוצים.</p></li>
+        <li><div class="num">4</div><h3>האתר באוויר</h3><p>מעלים את האתר ומעדכנים אותו כשמשהו משתנה: מחיר, שעה או מנה חדשה.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">מה יש בכל אתר</span><h2 class="display">כל מה שלקוח צריך, בלחיצה</h2></div>
+      </div>
+      <div class="features">
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h3>מותאם לטלפון</h3><p>רוב הלקוחות מגיעים מהנייד, אז האתר נבנה קודם כל בשבילו.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.5a8.5 8.5 0 1 1 15.6-4.5z"/></svg></div><h3>וואטסאפ וחיוג</h3><p>כפתור שתמיד בהישג יד, והודעה מסודרת שמגיעה אליכם מוכנה.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>"פתוח עכשיו" אוטומטי</h3><p>הסטטוס מתעדכן לבד לפי שעות הפתיחה, כולל ימי שישי.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div><h3>ניווט בלחיצה</h3><p>וויז וגוגל מפות ישר לכתובת שלכם, בלי להעתיק כלום.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>מהיר ונקי</h3><p>נטען בשנייה, בלי פרסומות ובלי דברים מיותרים.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h3>מוכן לגוגל</h3><p>שם העסק, הכתובת והשעות כתובים בצורה שגוגל מבין.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="alt">
+    <div class="wrap about">
+      <div>
+        <span class="eyebrow">עלינו</span>
+        <h2 class="display">סטודיו קטן, יחס אישי.</h2>
+        <p><strong>Dan Studio</strong> בונה אתרים לעסקים קטנים: מספרות, מסעדות, מאמנים, קליניקות ובעלי מקצוע.</p>
+        <p>אנחנו מאמינים שגם לעסק שכונתי מגיע אתר מהיר, יפה וברור, שלא עולה הון ולא דורש להבין במחשבים.</p>
+        <p>אתם מספרים לנו על העסק, ואנחנו דואגים לעיצוב, לכתיבה, להעלאה לאוויר ולעדכונים.</p>
+      </div>
+      <div class="values">
+        <div class="value"><b>דמו לפני שמחליטים</b><span>רואים את האתר שלכם לפני שמתחייבים לכלום.</span></div>
+        <div class="value"><b>מחיר ברור מראש</b><span>הצעת מחיר מסודרת לפני שמתחילים, בלי הפתעות.</span></div>
+        <div class="value"><b>עדכונים מהירים</b><span>מחיר השתנה? שולחים הודעה, והאתר מתעדכן.</span></div>
+        <div class="value"><b>בשפה פשוטה</b><span>בלי מונחים טכניים. מדברים על העסק, לא על קוד.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap">
+      <div class="quiz-cta">
+        <div style="position:relative;z-index:1">
+          <span class="eyebrow">השאלון</span>
+          <h2 class="display">מוכנים לאתר משלכם?</h2>
+          <p>ממלאים שאלון קצר על העסק, ותוך זמן קצר מקבלים הצעה ודמו ראשון של האתר. בלי התחייבות.</p>
+          <div class="cta-row"><a class="btn btn-gold" href="request/">למילוי השאלון ←</a></div>
+        </div>
+        <ol class="q-steps">
+          <li><span>1</span>העסק<small>שם, עיר וסוג</small></li>
+          <li><span>2</span>האתר<small>סגנון ומה צריך</small></li>
+          <li><span>3</span>תוכן<small>שעות ומחירים</small></li>
+          <li><span>4</span>פרטי קשר<small>ואנחנו חוזרים אליכם</small></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">שאלות נפוצות</span><h2 class="display">לפני שמתחילים</h2></div></div>
+      <div class="faq">
+        <details><summary>כמה זה עולה?</summary><p>תלוי במה שהעסק צריך: דף עם מחירון ושעות עולה פחות מאתר עם הזמנות וסל קניות. אחרי השאלון תקבלו הצעת מחיר מסודרת, לפני שמתחילים.</p></details>
+        <details><summary>כמה זמן לוקח?</summary><p>דמו ראשון מגיע בדרך כלל תוך כמה ימים מהשאלון. אחרי שמאשרים ומתקנים יחד, האתר עולה לאוויר.</p></details>
+        <details><summary>צריך לשלם על אחסון?</summary><p>לא. האתר מאוחסן בשירות אחסון חינמי, אז אין תשלום חודשי על אחסון. אם תרצו כתובת משלכם (למשל שם-העסק.co.il), צריך לקנות דומיין בתשלום שנתי, ונעזור לכם בזה.</p></details>
+        <details><summary>אפשר לעדכן את האתר אחר כך?</summary><p>כן. שולחים לנו מה השתנה, מחיר, שעות או מנה חדשה, ואנחנו מעדכנים.</p></details>
+        <details><summary>העסקים בדוגמאות אמיתיים?</summary><p>לא. אלה עסקים בדויים שבנינו כדי להראות מה אפשר לעשות. אבל כל מה שרואים בהם עובד באמת: הזמנות, סל, שאלון וסטטוס "פתוח עכשיו".</p></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#top" aria-label="Dan Studio, לראש הדף">
+      <svg aria-hidden="true"><use href="#mark"/></svg>
+      <span class="logo-text"><b>Dan</b> <span>Studio</span></span>
+    </a>
+    <nav class="foot-links" aria-label="קישורים">
+      <a href="#work">עבודות</a>
+      <a href="#about">עלינו</a>
+      <a href="request/">שאלון</a>
+    </nav>
+    <div>© <span data-year></span> Dan Studio · אתרים לעסקים קטנים</div>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn btn-gold" href="request/">למילוי השאלון ←</a></div>
+
+<script>
+  document.querySelector("[data-year]").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>

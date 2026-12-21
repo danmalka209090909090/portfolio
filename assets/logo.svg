@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 64" role="img" aria-label="Dan Studio">
+  <!-- לוגו לרקע כהה. לרקע בהיר: logo-on-light.svg -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;700&amp;display=swap');
+    text { font-family: 'Sora', 'Segoe UI', Arial, sans-serif; font-size: 34px; fill: #F3EEE6; }
+    .b { font-weight: 700; }
+    .l { font-weight: 400; fill: #A9A49B; }
+  </style>
+  <rect width="64" height="64" rx="16" fill="#D4A84B"/>
+  <path fill="#17120A" fill-rule="evenodd" d="M11 14h14a18 18 0 0 1 0 36H11z M19 22v20h6a10 10 0 0 0 0-20z"/>
+  <circle cx="50" cy="45.5" r="4.5" fill="#17120A"/>
+  <text x="82" y="44"><tspan class="b">Dan</tspan><tspan class="l"> Studio</tspan></text>
+</svg>

@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>שאלון לבניית אתר · דפי נחיתה לעסקים קטנים</title>
+<title>שאלון לבניית אתר · Dan Studio</title>
 <meta name="description" content="ממלאים שאלון קצר על העסק, ומקבלים הצעה ודמו של אתר מותאם.">
 <meta name="theme-color" content="#0E0F11">
+<link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Secular+One&family=Sora:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0E0F11; --surface: #16181C; --surface-2: #1D2025; --line: #2A2E36;
@@ -24,6 +25,12 @@
   :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
 
   .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; direction: ltr; text-decoration: none; }
+  .logo svg { width: 36px; height: 36px; flex: none; }
+  .logo-text { font-family: 'Sora', 'Segoe UI', sans-serif; font-size: 20px; white-space: nowrap; }
+  .logo-text b { font-weight: 700; }
+  .logo-text span { font-weight: 400; color: var(--muted); }
   .back { display: inline-flex; gap: 6px; color: var(--muted); text-decoration: none; font-size: 15px; }
   .back:hover { color: var(--gold); }
   .eyebrow { color: var(--gold); font-weight: 700; font-size: 14px; letter-spacing: .06em; margin-top: 36px; }
@@ -135,10 +142,13 @@
 </head>
 <body>
 <main class="wrap">
-  <a class="back" href="../">→ לתיק העבודות</a>
+  <div class="top">
+    <a class="logo" href="../" aria-label="Dan Studio, לדף הבית"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#D4A84B"/><path fill="#17120A" fill-rule="evenodd" d="M11 14h14a18 18 0 0 1 0 36H11z M19 22v20h6a10 10 0 0 0 0-20z"/><circle cx="50" cy="45.5" r="4.5" fill="#17120A"/></svg><span class="logo-text"><b>Dan</b> <span>Studio</span></span></a>
+    <a class="back" href="../">→ לדף הבית</a>
+  </div>
   <div class="eyebrow">שאלון לבניית אתר</div>
   <h1>בואו נבנה אתר לעסק שלכם</h1>
-  <p class="lead">כמה שאלות על העסק ועל מה שאתם צריכים. אחרי שתשלחו, אחזור אליכם עם הצעה ועם דמו ראשון של האתר.</p>
+  <p class="lead">כמה שאלות על העסק ועל מה שאתם צריכים. אחרי שתשלחו, נחזור אליכם עם הצעה ועם דמו ראשון של האתר.</p>
   <div class="perks"><span>לוקח בערך 5 דקות</span><span>בלי התחייבות</span><span data-bind="replyTime"></span></div>
   <div class="testmode" data-testmode hidden>מצב בדיקה: הטופס עוד לא מחובר למייל, ובקשות לא נשלחות לשום מקום.</div>
 
@@ -149,7 +159,7 @@
 
     <!-- שלב 1: העסק -->
     <section class="step" data-step="0">
-      <h2 class="step-title" tabindex="-1">ספרו לי על העסק</h2>
+      <h2 class="step-title" tabindex="-1">ספרו לנו על העסק</h2>
       <p class="step-sub">שלב 1 מתוך 5</p>
       <div class="fields">
         <div class="row2">
@@ -245,7 +255,7 @@
         </div>
         <div class="field"><label class="lbl" for="contactEmail">אימייל <span class="opt" data-email-opt>(לא חובה)</span></label><input type="email" id="contactEmail" name="contactEmail" autocomplete="email" dir="ltr" style="text-align:right" placeholder="name@example.com"></div>
         <div class="field" role="group" aria-labelledby="l-pref">
-          <span class="lbl" id="l-pref">איך הכי נוח שאחזור אליכם?</span>
+          <span class="lbl" id="l-pref">איך הכי נוח שנחזור אליכם?</span>
           <div class="chips">
             <label class="chip"><input type="radio" name="preferred" value="וואטסאפ" checked><span>וואטסאפ</span></label>
             <label class="chip"><input type="radio" name="preferred" value="שיחת טלפון"><span>שיחת טלפון</span></label>
@@ -293,7 +303,7 @@
     <p data-done-text></p>
     <div class="req-id" data-done-id></div>
     <p data-done-test hidden style="color:var(--gold)">(מצב בדיקה: שום דבר לא נשלח באמת)</p>
-    <div class="actions"><a class="btn btn-ghost" href="../">חזרה לתיק העבודות</a><button class="btn btn-ghost" type="button" data-again>בקשה נוספת</button></div>
+    <div class="actions"><a class="btn btn-ghost" href="../">חזרה לדף הבית</a><button class="btn btn-ghost" type="button" data-again>בקשה נוספת</button></div>
   </section>
 </main>
 
@@ -309,7 +319,7 @@
 const CONFIG = {
   accessKey: "5b235059-c413-42f2-80ba-0b34189f8415",
   endpoint: "https://api.web3forms.com/submit",
-  fromName: "שאלון בניית אתרים",
+  fromName: "Dan Studio · שאלון",
   replyTime: "חוזרים אליכם בדרך כלל תוך יומיים",
   draftKey: "site-request-draft-v1",
   demos: [
@@ -412,7 +422,7 @@ function check(n) {
   if (n === 3) {
     need(v.contactName.length >= 2, $("#contactName"), "נא לכתוב שם.");
     need(validPhone(v.contactPhone), $("#contactPhone"), "נא לכתוב טלפון תקין: 9 או 10 ספרות שמתחילות ב-0.");
-    if (v.preferred === "מייל") need(validEmail(v.contactEmail), $("#contactEmail"), "ביקשתם שאחזור אליכם במייל, אז נא לכתוב כתובת מייל תקינה.");
+    if (v.preferred === "מייל") need(validEmail(v.contactEmail), $("#contactEmail"), "ביקשתם שנחזור אליכם במייל, אז נא לכתוב כתובת מייל תקינה.");
     else need(!v.contactEmail || validEmail(v.contactEmail), $("#contactEmail"), "כתובת המייל לא נראית תקינה.");
   }
   if (n === 4) need($("#consent").checked, $(".consent"), "נא לסמן את האישור כדי לשלוח.");
@@ -545,7 +555,7 @@ function done(v, id) {
   clearTimeout(saveTimer);
   try { localStorage.removeItem(CONFIG.draftKey); } catch (e) {}
   const how = { "וואטסאפ": "בוואטסאפ", "שיחת טלפון": "בטלפון", "מייל": "במייל" }[v.preferred] || "";
-  $("[data-done-text]").textContent = `תודה ${v.contactName}! קיבלתי את הפרטים של ${v.businessName}, ואחזור אליכם ${how} עם הצעה ודמו ראשון.`;
+  $("[data-done-text]").textContent = `תודה ${v.contactName}! קיבלנו את הפרטים של ${v.businessName}, ונחזור אליכם ${how} עם הצעה ודמו ראשון.`;
   $("[data-done-id]").textContent = id;
   $("[data-done-test]").hidden = !!CONFIG.accessKey;
   const box = $("[data-done]");
