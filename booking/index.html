@@ -13,12 +13,12 @@
 <link rel="apple-touch-icon" href="icons/barber-180.png" data-touch>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Secular+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@700;900&family=Karantina:wght@700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0E0F11; --surface:#17191E; --surface-2:#1F2229; --line:#2C3039; --text:#F3EEE6; --muted:#A9A49B; --accent:#D4A84B; --accent-ink:#17120A; --ok:#7FD49B; --bad:#F08A7E; }
-  body[data-biz="nails"] { --bg:#FBF5F6; --surface:#FFFFFF; --surface-2:#F7E9ED; --line:#EBD8DE; --text:#2E1B24; --muted:#83666F; --accent:#A83A62; --accent-ink:#FFFFFF; --ok:#1F7A45; --bad:#B3372B; }
+  :root { --bg:#100F0D; --surface:#1B1916; --surface-2:#26221D; --line:#37322A; --text:#EFE6D2; --muted:#B3AB9B; --accent:#C9A15B; --accent-ink:#17120A; --ok:#7FD49B; --bad:#F08A7E; --body:'Assistant',system-ui,sans-serif; --display:'Karantina','Arial Narrow',sans-serif; --display-size:1.3; }
+  body[data-biz="nails"] { --display:'Frank Ruhl Libre',serif; --display-size:1; --bg:#FBF5F6; --surface:#FFFFFF; --surface-2:#F7E9ED; --line:#EBD8DE; --text:#2E1B24; --muted:#83666F; --accent:#A83A62; --accent-ink:#FFFFFF; --ok:#1F7A45; --bad:#B3372B; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:'Heebo',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; min-height:100vh; -webkit-text-size-adjust:100%; }
+  body { font-family:var(--body); background:var(--bg); color:var(--text); line-height:1.5; min-height:100vh; -webkit-text-size-adjust:100%; }
   a { color:inherit; text-decoration:none; }
   button, input, select { font:inherit; color:inherit; }
   button { cursor:pointer; background:none; border:0; }
@@ -29,11 +29,15 @@
   .demo a { font-weight:800; text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
 
   .app { max-width:560px; margin:0 auto; padding:0 16px 110px; }
-  .top { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 0 12px; }
+  .cover { position:relative; isolation:isolate; height:232px; margin:0 -16px 14px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; padding:14px 16px 16px; color:#FFF8EC; background:#2A2520; }
+  .cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
+  .cover::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(to top, rgba(14,10,8,.92), rgba(14,10,8,.15) 62%, rgba(14,10,8,.45)); }
+  .top { display:flex; align-items:center; justify-content:flex-end; }
+  .cover .role { background:rgba(14,10,8,.55); border-color:rgba(255,248,236,.45); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
   .biz { display:flex; align-items:center; gap:12px; min-width:0; }
-  .mark { width:46px; height:46px; flex:none; border-radius:14px; display:grid; place-items:center; background:var(--accent); color:var(--accent-ink); font:400 24px 'Secular One',sans-serif; }
-  .biz strong { display:block; font:400 21px 'Secular One',sans-serif; line-height:1.15; }
-  .biz small { color:var(--muted); font-size:13px; }
+  .mark { width:56px; height:56px; flex:none; border-radius:50%; display:grid; place-items:center; background:var(--accent); color:var(--accent-ink); font:700 calc(28px * var(--display-size))/1 var(--display); border:2px solid #FFF8EC; }
+  .biz strong { display:block; font:900 calc(30px * var(--display-size))/1 var(--display); }
+  .biz small { display:block; margin-top:3px; font-size:14px; opacity:.88; }
   .role { flex:none; font-size:13px; font-weight:700; border:1.5px solid var(--line); border-radius:999px; padding:8px 14px; }
   .role:hover { border-color:var(--accent); }
 
@@ -41,13 +45,14 @@
   .switch a { text-align:center; padding:7px; border-radius:999px; font-size:14px; }
   .switch a[aria-current="page"] { background:var(--surface); font-weight:700; box-shadow:0 1px 4px rgba(0,0,0,.18); }
 
-  h2.h { font-size:17px; font-weight:800; margin:24px 0 10px; }
+  h2.h { font:900 calc(24px * var(--display-size))/1.1 var(--display); margin:28px 0 12px; }
   .list { display:grid; gap:10px; }
-  .pick { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; text-align:right; padding:14px 16px; border-radius:16px; background:var(--surface); border:1.5px solid var(--line); }
-  .pick[aria-pressed="true"] { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+  .pick { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; text-align:right; padding:16px 18px; border-radius:16px; background:var(--surface); border:1.5px solid var(--line); transition:border-color .15s, background .15s; }
+  .pick:hover { border-color:var(--accent); }
+  .pick[aria-pressed="true"] { border-color:var(--accent); background:var(--surface-2); box-shadow:inset -5px 0 0 var(--accent); }
   .pick b { display:block; font-size:16px; }
   .pick small { color:var(--muted); font-size:13px; }
-  .price { font-weight:800; white-space:nowrap; }
+  .price { font:900 calc(22px * var(--display-size))/1 var(--display); white-space:nowrap; }
   .chips { display:flex; flex-wrap:wrap; gap:8px; }
   .chip { min-height:42px; padding:8px 18px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); font-size:15px; }
   .chip[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); font-weight:700; }
@@ -80,7 +85,7 @@
 
   .done { text-align:center; padding-top:30px; }
   .tick { width:72px; height:72px; border-radius:50%; margin:0 auto 14px; display:grid; place-items:center; font-size:34px; font-weight:800; background:var(--surface-2); color:var(--ok); }
-  .done h2 { font:400 30px 'Secular One',sans-serif; }
+  .done h2 { font:900 calc(32px * var(--display-size))/1.1 var(--display); }
   .done .card { margin:18px 0; text-align:right; }
   .stack { display:grid; gap:10px; }
 
@@ -121,12 +126,13 @@
 <div class="demo">הדגמה: העסק והתורים בדויים · <a href="../request/?demo=booking">רוצים אפליקציה כזאת? ←</a></div>
 
 <div class="app">
-  <header class="top">
+  <header class="cover">
+    <img data-cover alt="">
+    <div class="top"><button type="button" class="role" data-role>כניסת בעל העסק</button></div>
     <div class="biz">
       <span class="mark" data-mark></span>
       <div><strong><bdi data-name></bdi></strong><small data-tagline></small></div>
     </div>
-    <button type="button" class="role" data-role>כניסת בעל העסק</button>
   </header>
 
   <nav class="switch" aria-label="סוג העסק בהדגמה">
@@ -179,7 +185,7 @@
    ================================================================ */
 const BUSINESSES = {
   barber: {
-    name: "BLADE & CO.", tagline: "מספרת גברים", letter: "B", themeColor: "#0E0F11",
+    name: "BLADE & CO.", tagline: "מספרת גברים", letter: "B", themeColor: "#100F0D", cover: "photo-1585747860715-2ba37e788b70",
     phoneIntl: "972500000000", address: "רחוב הדוגמה 12, תל אביב",
     staff: [{ id: "s1", name: "דני" }, { id: "s2", name: "יוסי" }],
     // 0 = ראשון ... 6 = שבת. null = סגור
@@ -193,7 +199,7 @@ const BUSINESSES = {
     demoNames: ["אורי ל.", "תומר ב.", "איתי ש.", "עומר כ.", "נדב מ.", "ליאור פ."]
   },
   nails: {
-    name: "NOA Nails", tagline: "סטודיו לציפורניים", letter: "N", themeColor: "#FBF5F6",
+    name: "NOA Nails", tagline: "סטודיו לציפורניים", letter: "N", themeColor: "#FBF5F6", cover: "photo-1632345031435-8727f6897d53",
     phoneIntl: "972500000000", address: "שדרות הדוגמה 8, רמת גן",
     staff: [{ id: "s1", name: "נועה" }, { id: "s2", name: "שיר" }],
     hours: [["10:00","19:00"], ["10:00","19:00"], ["10:00","19:00"], ["10:00","19:00"], ["10:00","20:00"], ["09:00","14:00"], null],
@@ -613,6 +619,7 @@ function init() {
   $("[data-name]").textContent = BIZ.name;
   $("[data-tagline]").textContent = BIZ.tagline;
   $("[data-mark]").textContent = BIZ.letter;
+  $("[data-cover]").src = BIZ.cover.startsWith("photo-") ? `https://images.unsplash.com/${BIZ.cover}?auto=format&fit=crop&q=70&w=1100&h=520` : BIZ.cover;
   $("[data-theme]").content = BIZ.themeColor;
   $("[data-manifest]").href = `manifest-${BIZ_ID}.json`;
   $("[data-icon]").href = `icons/${BIZ_ID}-192.png`;
