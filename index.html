@@ -99,13 +99,13 @@
   @keyframes run { to { transform: translateX(-50%); } }
 
   /* עבודות */
-  .works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .works { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
   .work { display: flex; flex-direction: column; gap: 18px; }
   .work-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 22px; background: var(--ink-2); }
   .work-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
   .work:hover img { transform: scale(1.06); }
   .work-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(16,14,11,.92), rgba(16,14,11,0) 55%); }
-  .work-photo h3 { position: absolute; z-index: 1; right: 24px; bottom: 20px; font-size: 46px; }
+  .work-photo h3 { position: absolute; z-index: 1; right: 20px; left: 20px; bottom: 18px; font-size: clamp(28px, 2.8vw, 36px); line-height: 1.15; }
   .tag { position: absolute; z-index: 1; top: 18px; right: 18px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 800; padding: 3px 14px; border-radius: 999px; }
   .work p { color: var(--muted-d); font-size: 17px; }
   .more { color: var(--gold); font-weight: 800; }
@@ -215,6 +215,7 @@
     .hero-grid, .about, .quiz-cta, .taste { grid-template-columns: minmax(0, 1fr); }
     .hero-grid { gap: 56px; }
     .appbox { grid-template-columns: minmax(0, 1fr); }
+    .works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .feature, .feature.wide { grid-column: span 3; }
     .prices, .price-notes { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-inline: auto; }
@@ -313,7 +314,7 @@
   <section id="work">
     <div class="wrap">
       <div class="head">
-        <h2>שלושה עסקים, שלושה אופי שונה</h2>
+        <h2>ארבעה עסקים, כל אחד עם אופי משלו</h2>
         <p>עסקים בדויים שבנינו כדי להראות יכולות. העסק שלכם יקבל עיצוב משלו.</p>
       </div>
       <div class="works">
@@ -333,6 +334,15 @@
             <h3><bdi>FUMO</bdi></h3>
           </div>
           <p>תפריט מלא, סל הזמנה, משלוח או איסוף, מבצעים אוטומטיים, והזמנה שנשלחת לוואטסאפ.</p>
+          <span class="more">לצפייה באתר ←</span>
+        </a>
+        <a class="work" href="falafel/">
+          <div class="work-photo">
+            <img src="https://images.unsplash.com/photo-1593001869807-9b07543c8688?auto=format&amp;fit=crop&amp;q=70&amp;w=700&amp;h=875" alt="כדור פלאפל חתוך, ירוק ופריך" loading="lazy">
+            <span class="tag">פלאפל ושווארמה</span>
+            <h3><bdi>כדור זהב</bdi></h3>
+          </div>
+          <p>תפריט עם פיתה או לאפה, סל הזמנה, משלוח או איסוף, והזמנה שנשלחת לוואטסאפ.</p>
           <span class="more">לצפייה באתר ←</span>
         </a>
         <a class="work" href="trainer/">
