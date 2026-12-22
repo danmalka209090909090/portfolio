@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>כדור זהב · פלאפל ושווארמה</title>
+<meta name="description" content="פלאפל ושווארמה. תפריט מלא, משלוחים ואיסוף עצמי, הזמנה בוואטסאפ בלחיצה.">
+<!-- אתר לדוגמה של עסק בדוי: לא לאנדקס בגוגל. באתר של לקוח אמיתי מוחקים את השורה הזאת -->
+<meta name="robots" content="noindex">
+<meta property="og:title" content="דוגמה לאתר פלאפל ושווארמה · Dan Studio">
+<meta property="og:description" content="תפריט מלא, משלוחים ואיסוף עצמי. מזמינים בוואטסאפ בלחיצה.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1593001869807-9b07543c8688?auto=format&fit=crop&w=1200&h=630&q=70">
+<meta name="theme-color" content="#14251B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='22' cy='24' r='10' fill='%236E8B2E'/%3E%3Ccircle cx='42' cy='24' r='10' fill='%23B4501A'/%3E%3Ccircle cx='32' cy='18' r='10' fill='%238A6A1F'/%3E%3Cpath d='M4 30h56a28 28 0 0 1-56 0z' fill='%23F4C430'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBF7EA;
+    --surface: #FFFFFF;
+    --surface-2: #F1EBD8;
+    --line: #E5DDC4;
+    --text: #24281C;
+    --muted: #6C6E5C;
+    --red: #B4501A;
+    --red-2: #954012;
+    --green: #3D7A39;
+    --green-soft: #E6F0E1;
+    --red-soft: #FBE7DA;
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(80, 40, 10, 0.07);
+    --header: 66px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { font-family: 'Rubik', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.6; }
+  body.lock { overflow: hidden; }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  .icon { width: 22px; height: 22px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+  .display { font-family: 'Rubik', system-ui, sans-serif; font-weight: 800; line-height: 1.12; }
+  .muted { color: var(--muted); }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+  [hidden] { display: none !important; }
+
+  .demo { background: var(--text); color: var(--bg); font-size: 14px; text-align: center; padding: 7px 16px; }
+  .demo a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+
+  /* כותרת עליונה */
+  header { position: sticky; top: 0; z-index: 50; background: #14251B; color: #FBF1DF; border-bottom: 1px solid rgba(251,241,223,.14); }
+  .nav { height: var(--header); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand-mark { width: 40px; height: 40px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-name { font-family: 'Rubik', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: 0; direction: rtl; text-align: right; }
+  .brand-sub { font-size: 12px; opacity: .7; }
+  .links { display: flex; gap: 26px; font-size: 15px; opacity: .85; }
+  .links a:hover { color: #F7D25A; }
+  .nav-end { display: flex; align-items: center; gap: 10px; }
+  header .btn-ghost { background: transparent; border-color: rgba(251,241,223,.4); }
+  header .count { border-color: #14251B; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 50px; padding: 0 24px; border-radius: 999px; border: 1px solid transparent; font-weight: 700; font-size: 16px; cursor: pointer; white-space: nowrap; background: none; transition: background .2s, border-color .2s, transform .15s; }
+  .btn:active { transform: scale(0.98); }
+  .btn-red { background: var(--red); color: #fff; }
+  .btn-red:hover { background: var(--red-2); }
+  .btn-ghost { background: var(--surface); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--text); }
+  .btn-sm { height: 44px; padding: 0 18px; font-size: 15px; }
+  .cart-btn { position: relative; }
+  .count { position: absolute; top: -6px; left: -6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--green); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; border: 2px solid var(--bg); }
+  .bump { animation: bump .45s ease; }
+  @keyframes bump { 30% { transform: scale(1.25); } }
+
+  /* פתיח */
+  .hero { position: relative; isolation: isolate; overflow: hidden; background: #14251B; color: #FBF1DF; padding: 0; min-height: 640px; display: flex; align-items: flex-end; }
+  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% center; z-index: -2; animation: settle 9s ease-out both; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to left, rgba(20,37,27,.95) 30%, rgba(20,37,27,.72) 60%, rgba(20,37,27,.05) 90%), linear-gradient(to top, rgba(20,37,27,.85), rgba(20,37,27,0) 45%); }
+  @keyframes settle { from { transform: scale(1.1); } to { transform: scale(1); } }
+  .hero .wrap { width: 100%; padding-top: 72px; padding-bottom: 64px; }
+  .status { display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px; border-radius: 999px; background: rgba(20,37,27,.6); border: 1px solid rgba(251,241,223,.3); font-size: 14px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #B5A898; }
+  .status.open .dot { background: #5FD37A; box-shadow: 0 0 0 4px rgba(95, 211, 122, 0.22); }
+  .hero h1 { font-size: clamp(38px, 7.4vw, 100px); line-height: 1; margin: 24px 0 22px; }
+  .hero h1 em { display: block; font-style: normal; color: #F4C430; }
+  .lead { font-size: 20px; color: #EFE0C9; max-width: 540px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .hero .btn-ghost { background: transparent; border-color: rgba(251,241,223,.5); }
+  .facts { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 34px; padding-top: 20px; border-top: 1px solid rgba(251,241,223,.2); max-width: 640px; font-size: 15px; }
+  .facts div { display: flex; align-items: center; gap: 8px; }
+  .facts .icon { width: 20px; height: 20px; color: #F4C430; }
+  .sticker { position: absolute; top: 48px; left: 6%; width: 128px; height: 128px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; text-align: center; line-height: 1.15; font-size: 14px; transform: rotate(-12deg); box-shadow: 0 12px 30px rgba(0,0,0,.35); border: 2px dashed rgba(255,255,255,.6); outline: 6px solid var(--red); }
+  .sticker b { display: block; font-family: 'Rubik', sans-serif; font-weight: 800; font-size: 40px; }
+
+  .strip { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 6px; background: #14251B; padding: 6px; }
+  .strip figure { position: relative; height: 330px; overflow: hidden; }
+  .strip img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .strip figure:hover img { transform: scale(1.05); }
+  .strip figcaption { position: absolute; right: 16px; bottom: 14px; font-family: 'Rubik', sans-serif; font-weight: 800; font-size: 24px; color: #FFF6E6; text-shadow: 0 2px 14px rgba(0,0,0,.8); }
+
+  /* אזורים */
+  section { padding: 84px 0; scroll-margin-top: var(--header); }
+  .alt { background: var(--surface-2); }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px 40px; margin-bottom: 28px; }
+  .eyebrow { color: var(--red); font-weight: 700; font-size: 14px; letter-spacing: .06em; margin-bottom: 8px; }
+  .sec-head h2 { font-size: clamp(34px, 5.2vw, 62px); }
+  .sec-head p { color: var(--muted); max-width: 440px; }
+
+  /* תפריט */
+  .cat-nav { position: sticky; top: var(--header); z-index: 40; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .cat-nav .wrap { display: flex; gap: 8px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; scrollbar-width: none; }
+  .cat-nav .wrap::-webkit-scrollbar { display: none; }
+  .cat-chip { flex: none; height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); display: inline-flex; align-items: center; font-weight: 500; font-size: 15px; }
+  .cat-chip:hover { border-color: var(--text); }
+  .cat { padding-top: 28px; scroll-margin-top: calc(var(--header) + 70px); }
+  .cat-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+  .cat-head h3 { font-family: 'Rubik', sans-serif; font-weight: 800; font-size: 28px; }
+  .cat-head span { color: var(--muted); font-size: 15px; }
+  .items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .item { display: flex; flex-direction: column; gap: 10px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .item h4 { font-size: 19px; line-height: 1.3; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+  .tag.hot { background: var(--red-soft); color: var(--red); }
+  .item p { flex: 1; font-size: 15px; color: var(--muted); }
+  .sizes { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-2); }
+  .sizes label { flex: 1; position: relative; }
+  .sizes input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .sizes span { display: block; padding: 6px 8px; border-radius: 9px; text-align: center; font-size: 14px; cursor: pointer; }
+  .sizes input:checked + span { background: var(--surface); font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+  .sizes input:focus-visible + span { outline: 2px solid var(--red); }
+  .item-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .price { font-weight: 800; font-size: 20px; }
+  .add { height: 42px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--text); color: #fff; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background .2s; }
+  .add:hover { background: var(--red); }
+  .add .icon { width: 18px; height: 18px; }
+
+  /* מבצעים */
+  .deals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .deal { display: flex; gap: 20px; align-items: center; padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+  .deal-big { flex: none; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; background: var(--red); color: #fff; font-family: 'Rubik', sans-serif; font-weight: 800; font-size: 28px; }
+  .deal.green .deal-big { background: var(--green); }
+  .deal h3 { font-size: 21px; margin-bottom: 4px; }
+  .deal p { color: var(--muted); font-size: 15px; }
+
+  /* משלוחים ושעות */
+  .info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .card { padding: 26px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+  .card-title { display: flex; align-items: center; gap: 10px; font-size: 20px; margin-bottom: 14px; }
+  .card-title .icon { color: var(--red); }
+  .rows { list-style: none; }
+  .rows li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .rows li:last-child { border-bottom: 0; }
+  .rows .sub { color: var(--muted); font-size: 13px; display: block; }
+  .rows li.is-today { color: var(--red); font-weight: 700; }
+  .card .note { margin-top: 12px; font-size: 14px; color: var(--muted); }
+  .addr { font-size: 20px; font-weight: 700; }
+
+  /* מגירת ההזמנה */
+  dialog.drawer { position: fixed; inset: 0 auto 0 0; width: min(460px, 100%); height: 100%; max-height: none; max-width: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--text); box-shadow: 0 0 40px rgba(0,0,0,.2); }
+  dialog.drawer[open] { display: flex; flex-direction: column; animation: slide .25s ease; }
+  dialog.drawer::backdrop { background: rgba(43, 29, 20, 0.45); }
+  @keyframes slide { from { transform: translateX(-30px); opacity: 0; } }
+  .drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .drawer-head h2 { font-family: 'Rubik', sans-serif; font-weight: 800; font-size: 26px; }
+  .x { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); cursor: pointer; display: grid; place-items: center; }
+  .drawer-body { flex: 1; overflow-y: auto; padding: 18px 22px 28px; display: grid; gap: 18px; align-content: start; }
+  .notice { padding: 12px 14px; border-radius: 12px; background: #FFF4D6; border: 1px solid #F0DC9E; font-size: 14px; }
+  .empty { text-align: center; padding: 30px 10px; color: var(--muted); }
+  .empty .btn { margin-top: 16px; }
+  .lines { list-style: none; display: grid; gap: 10px; }
+  .line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+  .line-name { font-weight: 700; }
+  .line-unit { font-size: 13px; color: var(--muted); }
+  .line-total { font-weight: 800; text-align: left; }
+  .stepper { display: inline-flex; justify-self: start; align-items: center; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .stepper button { width: 36px; height: 34px; border: 0; background: var(--surface); cursor: pointer; font-size: 18px; font-weight: 700; }
+  .stepper button:hover { background: var(--surface-2); }
+  .stepper span { min-width: 28px; text-align: center; font-weight: 700; }
+  .line.gift { background: var(--green-soft); border-color: #CFE2C8; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: 14px; background: var(--surface-2); }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .seg span { display: block; text-align: center; padding: 10px; border-radius: 10px; cursor: pointer; font-weight: 500; }
+  .seg input:checked + span { background: var(--surface); font-weight: 700; box-shadow: 0 1px 5px rgba(0,0,0,.1); }
+  .seg input:focus-visible + span { outline: 2px solid var(--red); }
+  .field { display: grid; gap: 6px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  label.lbl { font-size: 14px; color: var(--muted); font-weight: 500; }
+  .field input, .field select, .field textarea { width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 16px; }
+  .field textarea { resize: vertical; min-height: 76px; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--red); }
+  .field select { appearance: none; -webkit-appearance: none; padding-left: 42px; cursor: pointer;
+    background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237B6A5B' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat left 14px center / 18px; }
+  .summary { display: grid; gap: 6px; padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); font-size: 15px; }
+  .summary div { display: flex; justify-content: space-between; }
+  .summary .total { font-size: 19px; font-weight: 800; padding-top: 8px; margin-top: 4px; border-top: 1px dashed var(--line); }
+  .summary .save { color: var(--green); }
+  .warn { font-size: 14px; color: var(--red); }
+  .err { color: var(--red); font-size: 14px; font-weight: 500; }
+  .err:empty, .warn:empty { display: none; }
+  .pay { text-align: center; font-size: 13px; color: var(--muted); }
+  .sent { padding: 16px; border-radius: 14px; background: var(--green-soft); border: 1px solid #CFE2C8; display: grid; gap: 10px; }
+
+  /* הודעה קופצת */
+  .toast { position: fixed; left: 50%; bottom: 28px; z-index: 70; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 12px 20px; border-radius: 999px; background: var(--text); color: #fff; font-size: 15px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,.2); transition: opacity .25s, transform .25s; white-space: nowrap; max-width: calc(100% - 32px); overflow: hidden; text-overflow: ellipsis; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0; font-size: 14px; color: var(--muted); }
+  .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; }
+  .foot .brand-name { color: var(--text); }
+  .foot-links { display: flex; gap: 20px; }
+  .foot-links a:hover { color: var(--red); }
+
+  .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: none; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(251, 245, 236, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
+  .mbar .btn { height: 52px; }
+  .mbar .main { flex: 1; }
+  .mbar .call { width: 52px; padding: 0; flex: none; }
+
+  @media (max-width: 1020px) {
+    .items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 860px) {
+    .links, .nav-cta { display: none; }
+    .deals { grid-template-columns: minmax(0, 1fr); }
+    section { padding: 60px 0; }
+    .lead { font-size: 18px; }
+    .mbar { display: flex; }
+    body { padding-bottom: 78px; }
+    .toast { bottom: 96px; }
+  }
+  @media (max-width: 600px) {
+    .items, .info { grid-template-columns: minmax(0, 1fr); }
+    .sticker { top: 20px; left: 14px; width: 92px; height: 92px; font-size: 11px; }
+    .sticker b { font-size: 26px; }
+    .strip { grid-template-columns: 1fr 1fr; }
+    .strip figure { height: 180px; }
+    .strip figure:first-child { grid-column: span 2; height: 220px; }
+    .hero { min-height: 600px; }
+    .hero .wrap { padding-top: 130px; padding-bottom: 36px; }
+    .hero::after { background: linear-gradient(to top, rgba(20,37,27,.96) 30%, rgba(20,37,27,.55) 70%, rgba(20,37,27,.25)); }
+    .deal { padding: 20px; gap: 16px; }
+    .deal-big { width: 72px; height: 72px; font-size: 22px; }
+  }
+  @media (max-width: 480px) {
+    .cta .btn { flex: 1 1 100%; }
+    .row2 { grid-template-columns: minmax(0, 1fr); }
+    .demo { font-size: 13px; }
+    .drawer-body { padding: 16px 16px 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero > img { animation: none; }
+    .strip img { transition: none; }
+    dialog.drawer[open] { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-pita" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0z"/><circle cx="7.5" cy="9" r="2.2"/><circle cx="12" cy="7" r="2.4"/><circle cx="16.5" cy="9" r="2.2"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.5a8.5 8.5 0 1 1 15.6-4.5z"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 21a6.5 6.5 0 0 1-6.5-6.5c0-3.5 2.6-5.3 3.5-8.5 1.8 1.2 2.5 3 2.5 4.5 1-.8 1.6-2 1.7-3.5 2.5 2 5.3 4.4 5.3 7.5A6.5 6.5 0 0 1 12 21z"/></symbol>
+    <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  </defs>
+</svg>
+
+<div class="demo">אתר לדוגמה: העסק, התפריט והמחירים בדויים<span data-credit> · נבנה על ידי <span data-bind="builtBy"></span></span> · <a href="../request/?demo=falafel">רוצים אתר כזה? ←</a></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="לראש הדף">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-pita"/></svg></span>
+      <span class="brand-text"><span class="brand-name" data-bind="name"></span><span class="brand-sub" data-bind="tagline"></span></span>
+    </a>
+    <nav class="links" aria-label="ניווט ראשי">
+      <a href="#menu">תפריט</a>
+      <a href="#deals">מבצעים</a>
+      <a href="#info">משלוחים ושעות</a>
+    </nav>
+    <div class="nav-end">
+      <a class="btn btn-ghost btn-sm nav-cta" href="#menu">לתפריט</a>
+      <button class="btn btn-red btn-sm cart-btn" type="button" data-open-cart aria-label="פתיחת ההזמנה">
+        <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg><span>ההזמנה</span>
+        <span class="count" data-count hidden>0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <img data-photo="hero" alt="כדור פלאפל חתוך, ירוק ופריך">
+    <div class="sticker" aria-hidden="true"><span><b>טרי</b>מטוגן בהזמנה</span></div>
+    <div class="wrap">
+      <span class="status" data-status><span class="dot"></span><span data-status-text>&nbsp;</span></span>
+      <h1 class="display">פלאפל חם ופריך.<em>ושווארמה מהשיפוד.</em></h1>
+      <p class="lead">כדורים שמטוגנים כשמזמינים, פיתה טרייה, טחינה וסלטים קצוצים. מזמינים מהטלפון, בלי לחכות בתור.</p>
+      <div class="cta">
+        <a class="btn btn-red" href="#menu"><svg class="icon" aria-hidden="true"><use href="#i-pita"/></svg>להזמנה מהתפריט</a>
+        <a class="btn btn-ghost" data-href="tel"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span dir="ltr" data-bind="phoneDisplay"></span></a>
+      </div>
+      <div class="facts">
+        <div><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg>משלוח תוך 25–45 דקות</div>
+        <div><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>איסוף עצמי ב-10% הנחה</div>
+        <div><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>מנות צמחוניות וטבעוניות</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" data-strip></div>
+
+  <section id="menu" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">התפריט</div><h2 class="display">מה בא לך היום?</h2></div>
+        <p>מוסיפים להזמנה, בוחרים משלוח או איסוף, וההזמנה נשלחת אלינו בוואטסאפ.</p>
+      </div>
+    </div>
+    <nav class="cat-nav" aria-label="קטגוריות בתפריט"><div class="wrap" data-cat-nav></div></nav>
+    <div class="wrap" data-menu style="padding-bottom:84px"></div>
+  </section>
+
+  <section id="deals" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="eyebrow">מבצעים</div><h2 class="display">שווה לדעת</h2></div></div>
+      <div class="deals">
+        <div class="deal"><div class="deal-big">10%</div><div><h3>הנחה באיסוף עצמי</h3><p>בוחרים "איסוף עצמי" בהזמנה וההנחה מחושבת לבד.</p></div></div>
+        <div class="deal green"><div class="deal-big">מתנה</div><div><h3><span data-bind="giftName"></span> עלינו</h3><p>בכל הזמנה מעל <span data-bind="giftOver"></span> ₪. מתווסף להזמנה אוטומטית.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="info">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">משלוחים ושעות</div><h2 class="display">מתי, לאן וכמה</h2></div>
+        <p>מינימום הזמנה למשלוח: <b><span data-bind="minOrder"></span> ₪</b>. התשלום לשליח או בקופה: מזומן, אשראי או ביט.</p>
+      </div>
+      <div class="info">
+        <div class="card">
+          <h3 class="card-title"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg>אזורי משלוח</h3>
+          <ul class="rows" data-areas></ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>שעות פתיחה</h3>
+          <ul class="rows" data-hours></ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>איסוף עצמי</h3>
+          <p class="addr" data-bind="address"></p>
+          <p class="note">קופצים לאסוף, מקבלים חם, וחוסכים 10%.</p>
+          <div class="cta" style="margin-top:18px">
+            <a class="btn btn-red btn-sm" data-href="waze"><svg class="icon" aria-hidden="true"><use href="#i-nav"/></svg>ניווט בוויז</a>
+            <a class="btn btn-ghost btn-sm" data-href="maps">Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><div class="brand-name" data-bind="name"></div><div data-bind="address"></div></div>
+    <nav class="foot-links" aria-label="יצירת קשר">
+      <a data-href="tel"><span dir="ltr" data-bind="phoneDisplay"></span></a>
+      <a data-href="whatsapp">וואטסאפ</a>
+      <a data-href="instagram">אינסטגרם</a>
+    </nav>
+    <div>© <span data-year></span> · אתר לדוגמה<span data-credit> · נבנה על ידי <span data-bind="builtBy"></span></span> · תמונות להמחשה: Unsplash</div>
+  </div>
+</footer>
+
+<div class="mbar">
+  <button class="btn btn-red main" type="button" data-mbar-main></button>
+  <a class="btn btn-ghost call" data-href="tel" aria-label="התקשרו"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a>
+</div>
+
+<dialog class="drawer" id="cart" aria-labelledby="cart-title">
+  <div class="drawer-head">
+    <h2 id="cart-title">ההזמנה שלי</h2>
+    <button class="x" type="button" data-close-cart aria-label="סגירה"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <p class="notice" data-closed-note hidden></p>
+    <div class="empty" data-empty>
+      <p>ההזמנה עדיין ריקה.</p>
+      <button class="btn btn-red btn-sm" type="button" data-to-menu>לתפריט</button>
+    </div>
+    <ul class="lines" data-lines></ul>
+
+    <form id="orderForm" novalidate data-order-form>
+      <div style="display:grid;gap:16px">
+        <div class="seg" role="radiogroup" aria-label="משלוח או איסוף">
+          <label><input type="radio" name="mode" value="delivery" checked><span>משלוח</span></label>
+          <label><input type="radio" name="mode" value="pickup"><span>איסוף עצמי (10%-)</span></label>
+        </div>
+        <div data-delivery-fields style="display:grid;gap:12px">
+          <div class="field"><label class="lbl" for="o-area">אזור</label><select id="o-area"></select></div>
+          <div class="field"><label class="lbl" for="o-address">כתובת</label><input id="o-address" autocomplete="street-address" placeholder="רחוב, מספר, קומה ודירה"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label class="lbl" for="o-name">שם</label><input id="o-name" autocomplete="name" placeholder="איך קוראים לך?"></div>
+          <div class="field"><label class="lbl" for="o-phone">טלפון</label><input id="o-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX"></div>
+        </div>
+        <div class="field"><label class="lbl" for="o-notes">הערות (לא חובה)</label><textarea id="o-notes" placeholder="למשל: בלי חריף, קוד לבניין 1234"></textarea></div>
+        <div class="summary" data-summary></div>
+        <p class="warn" data-min-warn></p>
+        <p class="err" id="o-err" role="alert"></p>
+        <button class="btn btn-red" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>שליחת ההזמנה בוואטסאפ</button>
+        <p class="pay">התשלום לשליח או בקופה: מזומן, אשראי או ביט.</p>
+      </div>
+    </form>
+
+    <div class="sent" data-sent hidden>
+      <strong>ההזמנה נפתחה בוואטסאפ.</strong>
+      <span>כדי שנקבל אותה, צריך ללחוץ "שליחה" בוואטסאפ. נאשר לך את ההזמנה ואת זמן ההגעה.</span>
+      <button class="btn btn-ghost btn-sm" type="button" data-new-order>התחלת הזמנה חדשה</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+
+<script src="../assets/personalize.js"></script>
+<script>
+/* ================================================================
+   כדי להתאים את האתר לעסק אחר משנים רק את CONFIG:
+   פרטי העסק, שעות, אזורי משלוח, מבצעים ותפריט.
+   ================================================================ */
+const CONFIG = {
+  name: "כדור זהב",
+  tagline: "פלאפל ושווארמה",
+  builtBy: "Dan Studio",                    // הקרדיט שלך ("נבנה על ידי ..."); אם ריק, הקרדיט לא מוצג
+  phoneDisplay: "050-000-0000",   // מספר לדוגמה
+  phoneIntl: "972500000000",      // אותו מספר בפורמט בינלאומי
+  street: "רחוב הדוגמה 8",
+  city: "תל אביב",
+  instagram: "",
+  timeZone: "Asia/Jerusalem",
+  // 0 = ראשון ... 6 = שבת (מוצאי שבת). null = סגור
+  hours: [
+    { open: "10:00", close: "22:00" },
+    { open: "10:00", close: "22:00" },
+    { open: "10:00", close: "22:00" },
+    { open: "10:00", close: "22:00" },
+    { open: "10:00", close: "22:00" },
+    { open: "09:00", close: "15:00" },
+    { open: "19:30", close: "23:00" }
+  ],
+  // תמונות: מזהה של Unsplash, או נתיב לקובץ תמונה של העסק עצמו
+  photos: {
+    hero: "photo-1593001869807-9b07543c8688",
+    strip: [
+      { id: "photo-1593001872095-7d5b3868fb1d", label: "פלאפל פריך", alt: "כדורי פלאפל בקערה" },
+      { id: "photo-1530469912745-a215c6b256ea", label: "מהשיפוד", alt: "שיפוד שווארמה מסתובב" },
+      { id: "photo-1786174045057-89e6449f47d9", label: "חומוס וסלטים", alt: "מגש עם פלאפל, חומוס, סלטים ופיתות" }
+    ]
+  },
+  minOrder: 50,
+  pickupDiscount: 0.10,
+  giftOver: 120,
+  giftName: "צ'יפס",
+  areas: [
+    { id: "center", name: "מרכז העיר",       fee: 10, eta: "25–35 דק׳" },
+    { id: "north",  name: "שכונות הצפון",    fee: 15, eta: "30–40 דק׳" },
+    { id: "south",  name: "שכונות הדרום",    fee: 15, eta: "30–40 דק׳" },
+    { id: "east",   name: "שכונות המזרח",    fee: 20, eta: "35–45 דק׳" }
+  ],
+  menu: [
+    {
+      id: "pita", name: "בפיתה או בלאפה", note: "כולל סלטים, טחינה וחמוצים",
+      items: [
+        { id: "falafel", name: "פלאפל", desc: "כדורים חמים, סלט קצוץ, כרוב וטחינה.", tags: ["טבעוני"],
+          sizes: [{ id: "pita", name: "פיתה", price: 22 }, { id: "laffa", name: "לאפה", price: 30 }] },
+        { id: "shawarma", name: "שווארמה", desc: "פרגית מהשיפוד, בצל, עמבה וטחינה.",
+          sizes: [{ id: "pita", name: "פיתה", price: 42 }, { id: "laffa", name: "לאפה", price: 52 }] },
+        { id: "sabich", name: "סביח", desc: "חציל מטוגן, ביצה, תפוח אדמה ועמבה.", tags: ["צמחוני"],
+          sizes: [{ id: "pita", name: "פיתה", price: 30 }, { id: "laffa", name: "לאפה", price: 38 }] },
+        { id: "schnitzel", name: "שניצל", desc: "שניצל פריך, צ'יפס, סלט ורטבים.",
+          sizes: [{ id: "pita", name: "פיתה", price: 38 }, { id: "laffa", name: "לאפה", price: 46 }] },
+        { id: "kebab", name: "קבב", desc: "קבב על האש, עגבנייה, בצל סגול וטחינה.",
+          sizes: [{ id: "pita", name: "פיתה", price: 40 }, { id: "laffa", name: "לאפה", price: 50 }] },
+        { id: "mix", name: "מעורב", desc: "מעורב ירושלמי עם בצל ותבלינים.",
+          sizes: [{ id: "pita", name: "פיתה", price: 40 }, { id: "laffa", name: "לאפה", price: 48 }] }
+      ]
+    },
+    {
+      id: "plates", name: "מנות בצלחת",
+      items: [
+        { id: "falafel-plate", name: "צלחת פלאפל", desc: "שמונה כדורים, חומוס, סלטים ופיתה.", price: 42, tags: ["טבעוני"] },
+        { id: "shawarma-plate", name: "צלחת שווארמה", desc: "שווארמה, חומוס, צ'יפס, סלטים ופיתה.", price: 66 },
+        { id: "hummus", name: "חומוס", desc: "חומוס חם עם גרגרים, שמן זית ופיתה.", price: 32, tags: ["טבעוני"] }
+      ]
+    },
+    {
+      id: "sides", name: "תוספות",
+      items: [
+        { id: "fries", name: "צ'יפס", desc: "מנה פריכה.", price: 16, tags: ["טבעוני"] },
+        { id: "balls", name: "שישה כדורי פלאפל", desc: "עם טחינה בצד.", price: 14, tags: ["טבעוני"] },
+        { id: "salad", name: "סלט ישראלי", desc: "עגבנייה, מלפפון, בצל ולימון.", price: 18, tags: ["טבעוני"] },
+        { id: "tahini", name: "טחינה לקחת", desc: "קופסה של 250 מ״ל.", price: 10, tags: ["טבעוני"] }
+      ]
+    },
+    {
+      id: "drinks", name: "שתייה",
+      items: [
+        { id: "cola", name: "קולה / זירו", desc: "פחית 330 מ״ל.", price: 9 },
+        { id: "lemonade", name: "לימונדה ביתית", desc: "לימון סחוט ונענע.", price: 12 },
+        { id: "water", name: "מים מינרליים", desc: "בקבוק 500 מ״ל.", price: 7 }
+      ]
+    }
+  ]
+};
+
+const DAY_NAMES = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
+const CART_KEY = "falafel-cart-v1";
+const ITEMS = Object.fromEntries(CONFIG.menu.flatMap(c => c.items).map(i => [i.id, i]));
+
+const $  = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const icon = id => `<svg class="icon" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const hoursFor = day => CONFIG.hours[day] || null;
+const address = () => `${CONFIG.street}, ${CONFIG.city}`;
+const waLink = text => `https://wa.me/${CONFIG.phoneIntl}?text=${encodeURIComponent(text)}`;
+const dayLabel = d => d === 6 ? "מוצאי שבת" : `יום ${DAY_NAMES[d]}`;
+
+function localNow() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: CONFIG.timeZone, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date());
+  const get = type => parts.find(p => p.type === type).value;
+  return {
+    day: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday")),
+    min: Number(get("hour")) * 60 + Number(get("minute"))
+  };
+}
+
+// פתוח עכשיו? ואם לא, מתי נפתחים
+function openStatus() {
+  const { day, min } = localNow();
+  const h = hoursFor(day);
+  if (h && min >= toMin(h.open) && min < toMin(h.close)) return { open: true, text: `פתוח עכשיו · עד ${h.close}` };
+  let next = null;
+  if (h && min < toMin(h.open)) next = `היום ב-${h.open}`;
+  for (let i = 1; !next && i <= 7; i++) {
+    const d = (day + i) % 7, n = hoursFor(d);
+    if (n) next = `${i === 1 ? "מחר" : (d === 6 ? "במוצאי שבת" : "ביום " + DAY_NAMES[d])} ב-${n.open}`;
+  }
+  return { open: false, next, text: next ? `סגור כרגע · נפתח ${next}` : "סגור כרגע" };
+}
+
+function renderStatus() {
+  const s = openStatus();
+  $("[data-status]").classList.toggle("open", s.open);
+  $("[data-status-text]").textContent = s.text;
+  const note = $("[data-closed-note]");
+  note.hidden = s.open;
+  note.textContent = s.open ? "" : `אנחנו סגורים כרגע. אפשר לשלוח הזמנה, והיא תטופל כשנפתח (${s.next}).`;
+}
+
+function renderBasics() {
+  if (!CONFIG.builtBy) $$("[data-credit]").forEach(el => el.remove());
+  const values = { ...CONFIG, address: address() };
+  $$("[data-bind]").forEach(el => { el.textContent = values[el.dataset.bind] ?? ""; });
+  const links = {
+    tel: `tel:+${CONFIG.phoneIntl}`,
+    whatsapp: waLink(`היי, יש לי שאלה לגבי ${CONFIG.name}`),
+    waze: `https://waze.com/ul?q=${encodeURIComponent(address())}&navigate=yes`,
+    maps: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address())}`,
+    instagram: CONFIG.instagram
+  };
+  $$("[data-href]").forEach(a => {
+    const url = links[a.dataset.href];
+    if (!url) { a.remove(); return; }
+    a.href = url;
+    if (/^https?:/.test(url)) { a.target = "_blank"; a.rel = "noopener"; }
+  });
+  $("[data-year]").textContent = new Date().getFullYear();
+}
+
+const photoUrl = (id, w) => id.startsWith("photo-") ? `https://images.unsplash.com/${id}?auto=format&fit=crop&q=70&w=${w}` : id;
+
+function renderPhotos() {
+  $("[data-photo=hero]").src = photoUrl(CONFIG.photos.hero, 1800);
+  $("[data-strip]").innerHTML = CONFIG.photos.strip.map(p => `
+    <figure><img src="${esc(photoUrl(p.id, 900))}" alt="${esc(p.alt)}" loading="lazy"><figcaption>${esc(p.label)}</figcaption></figure>`).join("");
+}
+
+function renderInfo() {
+  const { day } = localNow();
+  $("[data-hours]").innerHTML = DAY_NAMES.map((_, d) => {
+    const h = hoursFor(d);
+    return `<li class="${d === day ? "is-today" : ""}"><span>${dayLabel(d)}${d === day ? " · היום" : ""}</span>${h ? `<span dir="ltr">${h.open}–${h.close}</span>` : '<span class="muted">סגור</span>'}</li>`;
+  }).join("");
+  $("[data-areas]").innerHTML = CONFIG.areas.map(a =>
+    `<li><span>${esc(a.name)}<span class="sub">${esc(a.eta)}</span></span><b>${a.fee} ₪</b></li>`).join("");
+  $("#o-area").innerHTML = `<option value="">בחירת אזור</option>` + CONFIG.areas.map(a =>
+    `<option value="${a.id}">${esc(a.name)} · משלוח ${a.fee} ₪</option>`).join("");
+}
+
+// ---------- תפריט ----------
+function renderMenu() {
+  $("[data-cat-nav]").innerHTML = CONFIG.menu.map(c => `<a class="cat-chip" href="#cat-${c.id}">${esc(c.name)}</a>`).join("");
+  $("[data-menu]").innerHTML = CONFIG.menu.map(c => `
+    <div class="cat" id="cat-${c.id}">
+      <div class="cat-head"><h3>${esc(c.name)}</h3>${c.note ? `<span>${esc(c.note)}</span>` : ""}</div>
+      <div class="items">${c.items.map(itemCard).join("")}</div>
+    </div>`).join("");
+
+  $("[data-menu]").addEventListener("change", e => {
+    if (!e.target.matches(".sizes input")) return;
+    const card = e.target.closest(".item"), it = ITEMS[card.dataset.id];
+    $(".price", card).textContent = `${it.sizes.find(s => s.id === e.target.value).price} ₪`;
+  });
+  $("[data-menu]").addEventListener("click", e => {
+    const btn = e.target.closest("[data-add]");
+    if (!btn) return;
+    const card = btn.closest(".item");
+    addToCart(card.dataset.id, $(".sizes input:checked", card)?.value ?? null);
+  });
+}
+
+function itemCard(it) {
+  const defaultSize = it.sizes ? it.sizes[0] : null;
+  const tags = (it.tags || []).map(t => `<span class="tag${t === "חריף" ? " hot" : ""}">${esc(t)}</span>`).join("");
+  const sizes = it.sizes ? `<div class="sizes" role="radiogroup" aria-label="פיתה או לאפה">${it.sizes.map(s =>
+    `<label><input type="radio" name="sz-${it.id}" value="${s.id}"${s === defaultSize ? " checked" : ""}><span>${esc(s.name)} · ${s.price} ₪</span></label>`).join("")}</div>` : "";
+  return `
+    <article class="item" data-id="${it.id}">
+      <div class="item-top"><h4>${esc(it.name)}</h4><div class="tags">${tags}</div></div>
+      <p>${esc(it.desc)}</p>
+      ${sizes}
+      <div class="item-foot">
+        <span class="price">${defaultSize ? defaultSize.price : it.price} ₪</span>
+        <button class="add" type="button" data-add aria-label="הוספת ${esc(it.name)} להזמנה">${icon("plus")}הוספה</button>
+      </div>
+    </article>`;
+}
+
+// ---------- סל ההזמנה ----------
+let cart = loadCart();
+
+function loadCart() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    return raw.filter(l => ITEMS[l.id] && l.qty > 0 && (!ITEMS[l.id].sizes || ITEMS[l.id].sizes.some(s => s.id === l.size)));
+  } catch { return []; }
+}
+function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {} }
+function unitPrice(l) { const it = ITEMS[l.id]; return it.sizes ? it.sizes.find(s => s.id === l.size).price : it.price; }
+function lineName(l) { const it = ITEMS[l.id]; return it.sizes ? `${it.name} (${it.sizes.find(s => s.id === l.size).name})` : it.name; }
+function orderMode() { return $("input[name=mode]:checked").value; }
+
+function addToCart(id, size) {
+  const line = cart.find(l => l.id === id && l.size === size);
+  if (line) line.qty++; else cart.push({ id, size, qty: 1 });
+  saveCart();
+  renderCart();
+  toast(`נוסף להזמנה: ${lineName({ id, size })}`);
+  $$("[data-count]").forEach(el => { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); });
+}
+
+function changeQty(index, delta) {
+  cart[index].qty += delta;
+  if (cart[index].qty <= 0) cart.splice(index, 1);
+  saveCart();
+  renderCart();
+}
+
+function totals() {
+  const subtotal = cart.reduce((sum, l) => sum + unitPrice(l) * l.qty, 0);
+  const count = cart.reduce((sum, l) => sum + l.qty, 0);
+  const mode = orderMode();
+  const area = CONFIG.areas.find(a => a.id === $("#o-area").value) || null;
+  const discount = mode === "pickup" ? Math.round(subtotal * CONFIG.pickupDiscount) : 0;
+  const fee = mode === "delivery" && area && count ? area.fee : 0;
+  const gift = count > 0 && subtotal >= CONFIG.giftOver;
+  return { subtotal, count, mode, area, discount, fee, gift, total: subtotal - discount + fee };
+}
+
+function renderCart() {
+  const t = totals();
+  $$("[data-count]").forEach(el => { el.textContent = t.count; el.hidden = t.count === 0; });
+  $("[data-mbar-main]").innerHTML = t.count
+    ? `${icon("bag")}להזמנה (${t.count}) · ${t.total} ₪`
+    : `${icon("pita")}לתפריט ולהזמנה`;
+
+  $("[data-empty]").hidden = t.count > 0;
+  $("[data-order-form]").hidden = t.count === 0;
+  if (t.count) $("[data-sent]").hidden = true;
+
+  $("[data-lines]").innerHTML = cart.map((l, i) => `
+    <li class="line">
+      <div><div class="line-name">${esc(lineName(l))}</div><div class="line-unit">${unitPrice(l)} ₪ ליחידה</div></div>
+      <div class="line-total">${unitPrice(l) * l.qty} ₪</div>
+      <div class="stepper">
+        <button type="button" data-qty="${i}" data-delta="1" aria-label="עוד אחד">+</button>
+        <span>${l.qty}</span>
+        <button type="button" data-qty="${i}" data-delta="-1" aria-label="אחד פחות">−</button>
+      </div>
+    </li>`).join("") + (t.gift ? `
+    <li class="line gift">
+      <div><div class="line-name">${esc(CONFIG.giftName)} (מתנה)</div><div class="line-unit">כי ההזמנה מעל ${CONFIG.giftOver} ₪</div></div>
+      <div class="line-total">0 ₪</div>
+    </li>` : "");
+
+  $("[data-delivery-fields]").hidden = t.mode !== "delivery";
+  $("[data-summary]").innerHTML = `
+    <div><span>סכום ביניים</span><span>${t.subtotal} ₪</span></div>
+    ${t.discount ? `<div class="save"><span>הנחת איסוף עצמי</span><span>-${t.discount} ₪</span></div>` : ""}
+    ${t.mode === "delivery" ? `<div><span>דמי משלוח</span><span>${t.area ? t.fee + " ₪" : "לפי אזור"}</span></div>` : ""}
+    <div class="total"><span>סה״כ לתשלום</span><span>${t.total} ₪</span></div>`;
+  const missing = CONFIG.minOrder - t.subtotal;
+  $("[data-min-warn]").textContent = t.mode === "delivery" && t.count && missing > 0
+    ? `למשלוח יש מינימום הזמנה של ${CONFIG.minOrder} ₪. חסרים עוד ${missing} ₪.` : "";
+}
+
+function submitOrder(e) {
+  e.preventDefault();
+  const err = $("#o-err");
+  err.textContent = "";
+  const t = totals();
+  const name = $("#o-name").value.trim();
+  const phone = $("#o-phone").value.replace(/\D/g, "");
+  const addr = $("#o-address").value.trim();
+  const notes = $("#o-notes").value.trim();
+  const fail = (msg, el) => { err.textContent = msg; if (el) el.focus(); };
+
+  if (!t.count) return fail("ההזמנה ריקה.");
+  if (t.mode === "delivery") {
+    if (!t.area) return fail("נא לבחור אזור משלוח.", $("#o-area"));
+    if (addr.length < 4) return fail("נא לכתוב כתובת למשלוח.", $("#o-address"));
+    if (t.subtotal < CONFIG.minOrder) return fail(`למשלוח יש מינימום של ${CONFIG.minOrder} ₪.`);
+  }
+  if (name.length < 2) return fail("נא לכתוב שם.", $("#o-name"));
+  if (!/^0\d{8,9}$/.test(phone)) return fail("נא לכתוב מספר טלפון תקין, 9 או 10 ספרות שמתחילות ב-0.", $("#o-phone"));
+
+  const lines = cart.map(l => `${l.qty} × ${lineName(l)} · ${unitPrice(l) * l.qty} ₪`);
+  if (t.gift) lines.push(`1 × ${CONFIG.giftName} (מתנה) · 0 ₪`);
+  const message = [
+    "הזמנה חדשה מהאתר",
+    `שם: ${name}`,
+    `טלפון: ${phone}`,
+    t.mode === "delivery" ? `כתובת למשלוח: ${addr}, ${t.area.name}` : "איסוף עצמי",
+    "",
+    ...lines,
+    "",
+    `סכום ביניים: ${t.subtotal} ₪`,
+    t.discount ? `הנחת איסוף עצמי: -${t.discount} ₪` : null,
+    t.mode === "delivery" ? `דמי משלוח: ${t.fee} ₪` : null,
+    `סה״כ לתשלום: ${t.total} ₪`,
+    notes ? `הערות: ${notes}` : null
+  ].filter(x => x !== null).join("\n");
+
+  // שדרוג אפשרי ללקוח: לשמור כל הזמנה גם בטבלת Google Sheets
+  window.open(waLink(message), "_blank", "noopener");
+  $("[data-sent]").hidden = false;
+}
+
+// ---------- מגירה, הודעות וחיבורים ----------
+const drawer = $("#cart");
+function openCart() { renderCart(); drawer.showModal(); document.body.classList.add("lock"); }
+function closeCart() { drawer.close(); }
+drawer.addEventListener("close", () => document.body.classList.remove("lock"));
+drawer.addEventListener("click", e => { if (e.target === drawer) closeCart(); });   // לחיצה על הרקע סוגרת
+
+let toastTimer;
+function toast(text) {
+  const el = $("[data-toast]");
+  el.textContent = text;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+function wire() {
+  $$("[data-open-cart]").forEach(b => b.addEventListener("click", openCart));
+  $("[data-close-cart]").addEventListener("click", closeCart);
+  $("[data-to-menu]").addEventListener("click", () => { closeCart(); $("#menu").scrollIntoView(); });
+  $("[data-mbar-main]").addEventListener("click", () => cart.length ? openCart() : $("#menu").scrollIntoView());
+  $("[data-lines]").addEventListener("click", e => {
+    const b = e.target.closest("[data-qty]");
+    if (b) changeQty(Number(b.dataset.qty), Number(b.dataset.delta));
+  });
+  $$("input[name=mode]").forEach(r => r.addEventListener("change", renderCart));
+  $("#o-area").addEventListener("change", renderCart);
+  $("#orderForm").addEventListener("submit", submitOrder);
+  $("[data-new-order]").addEventListener("click", () => { cart = []; saveCart(); $("#orderForm").reset(); renderCart(); $("[data-sent]").hidden = true; });
+}
+
+function addStructuredData() {
+  const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    name: CONFIG.name,
+    servesCuisine: "Falafel",
+    telephone: `+${CONFIG.phoneIntl}`,
+    address: { "@type": "PostalAddress", streetAddress: CONFIG.street, addressLocality: CONFIG.city, addressCountry: "IL" },
+    openingHoursSpecification: CONFIG.hours.map((h, i) => h && {
+      "@type": "OpeningHoursSpecification", dayOfWeek: days[i], opens: h.open, closes: h.close
+    }).filter(Boolean)
+  };
+  const s = document.createElement("script");
+  s.type = "application/ld+json";
+  s.textContent = JSON.stringify(data);
+  document.head.appendChild(s);
+}
+
+personalize(CONFIG);
+renderBasics();
+renderPhotos();
+renderInfo();
+renderMenu();
+wire();
+renderStatus();
+renderCart();
+if (!DEMO_NAME) addStructuredData();
+setInterval(renderStatus, 60000);
+</script>
+</body>
+</html>
