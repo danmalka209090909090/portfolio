@@ -10,7 +10,8 @@
 <meta property="og:title" content="FUMO · פיצה בתנור עצים">
 <meta property="og:description" content="תפריט מלא, משלוחים ואיסוף עצמי. מזמינים בוואטסאפ בלחיצה.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#C8382B">
+<meta property="og:image" content="https://images.unsplash.com/photo-1622880833523-7cf1c0bd4296?auto=format&fit=crop&w=1200&h=630&q=70">
+<meta name="theme-color" content="#1B0E09">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23E7B36A'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%23C8382B'/%3E%3Ccircle cx='24' cy='26' r='6' fill='%23F7DC97'/%3E%3Ccircle cx='40' cy='30' r='5' fill='%23F7DC97'/%3E%3Ccircle cx='31' cy='42' r='6' fill='%23F7DC97'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,16 +50,18 @@
   .demo a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 
   /* כותרת עליונה */
-  header { position: sticky; top: 0; z-index: 50; background: rgba(251, 245, 236, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  header { position: sticky; top: 0; z-index: 50; background: #1B0E09; color: #FBF1DF; border-bottom: 1px solid rgba(251,241,223,.14); }
   .nav { height: var(--header); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .brand { display: flex; align-items: center; gap: 11px; }
   .brand-mark { width: 40px; height: 40px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; }
   .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-  .brand-name { font-family: 'Suez One', serif; font-size: 22px; letter-spacing: 0.06em; direction: ltr; text-align: right; }
-  .brand-sub { font-size: 12px; color: var(--muted); }
-  .links { display: flex; gap: 26px; font-size: 15px; color: var(--muted); }
-  .links a:hover { color: var(--text); }
+  .brand-name { font-family: 'Suez One', serif; font-size: 24px; letter-spacing: 0.08em; direction: ltr; text-align: right; }
+  .brand-sub { font-size: 12px; opacity: .7; }
+  .links { display: flex; gap: 26px; font-size: 15px; opacity: .85; }
+  .links a:hover { color: #FFC46B; }
   .nav-end { display: flex; align-items: center; gap: 10px; }
+  header .btn-ghost { background: transparent; border-color: rgba(251,241,223,.4); }
+  header .count { border-color: #1B0E09; }
 
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 50px; padding: 0 24px; border-radius: 999px; border: 1px solid transparent; font-weight: 700; font-size: 16px; cursor: pointer; white-space: nowrap; background: none; transition: background .2s, border-color .2s, transform .15s; }
   .btn:active { transform: scale(0.98); }
@@ -73,34 +76,37 @@
   @keyframes bump { 30% { transform: scale(1.25); } }
 
   /* פתיח */
-  .hero { padding: 64px 0 76px; overflow: hidden; }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 56px; align-items: center; }
-  .status { display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .hero { position: relative; isolation: isolate; overflow: hidden; background: #1B0E09; color: #FBF1DF; padding: 0; min-height: 640px; display: flex; align-items: flex-end; }
+  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% center; z-index: -2; animation: settle 9s ease-out both; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to left, rgba(27,14,9,.93) 8%, rgba(27,14,9,.5) 55%, rgba(27,14,9,.05) 85%), linear-gradient(to top, rgba(27,14,9,.85), rgba(27,14,9,0) 45%); }
+  @keyframes settle { from { transform: scale(1.1); } to { transform: scale(1); } }
+  .hero .wrap { width: 100%; padding-top: 72px; padding-bottom: 64px; }
+  .status { display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px; border-radius: 999px; background: rgba(27,14,9,.6); border: 1px solid rgba(251,241,223,.3); font-size: 14px; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #B5A898; }
-  .status.open { color: var(--text); }
-  .status.open .dot { background: #34A853; box-shadow: 0 0 0 4px rgba(52, 168, 83, 0.18); }
-  .hero h1 { font-size: clamp(40px, 6vw, 72px); margin: 22px 0 18px; }
-  .hero h1 em { font-style: normal; color: var(--red); }
-  .lead { font-size: 19px; color: var(--muted); max-width: 540px; }
+  .status.open .dot { background: #5FD37A; box-shadow: 0 0 0 4px rgba(95, 211, 122, 0.22); }
+  .hero h1 { font-size: clamp(42px, 8.4vw, 116px); line-height: 1; margin: 24px 0 22px; }
+  .hero h1 em { display: block; font-style: normal; color: #FFB24D; }
+  .lead { font-size: 20px; color: #EFE0C9; max-width: 540px; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-  .facts { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 36px; font-size: 15px; color: var(--muted); }
+  .hero .btn-ghost { background: transparent; border-color: rgba(251,241,223,.5); }
+  .facts { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 34px; padding-top: 20px; border-top: 1px solid rgba(251,241,223,.2); max-width: 640px; font-size: 15px; }
   .facts div { display: flex; align-items: center; gap: 8px; }
-  .facts .icon { width: 20px; height: 20px; color: var(--green); }
-  .board-wrap { position: relative; }
-  .board { width: 100%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
-    background: radial-gradient(circle at 50% 38%, #EEDDC0, #D8BC90 72%, #C9A777);
-    box-shadow: 0 34px 60px rgba(90, 45, 10, 0.22), inset 0 0 0 10px rgba(255, 255, 255, 0.22); }
-  .pizza { width: 84%; filter: drop-shadow(0 10px 12px rgba(70, 25, 0, 0.3)); animation: spin 90s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .sticker { position: absolute; top: 4%; right: 0; width: 112px; height: 112px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; text-align: center; line-height: 1.15; font-size: 14px; transform: rotate(10deg); box-shadow: 0 8px 20px rgba(0,0,0,.18); }
-  .sticker b { display: block; font-family: 'Suez One', serif; font-weight: 400; font-size: 30px; }
+  .facts .icon { width: 20px; height: 20px; color: #FFB24D; }
+  .sticker { position: absolute; top: 48px; left: 6%; width: 128px; height: 128px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; text-align: center; line-height: 1.15; font-size: 14px; transform: rotate(-12deg); box-shadow: 0 12px 30px rgba(0,0,0,.35); border: 2px dashed rgba(255,255,255,.6); outline: 6px solid var(--red); }
+  .sticker b { display: block; font-family: 'Suez One', serif; font-weight: 400; font-size: 40px; }
+
+  .strip { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 6px; background: #1B0E09; padding: 6px; }
+  .strip figure { position: relative; height: 330px; overflow: hidden; }
+  .strip img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .strip figure:hover img { transform: scale(1.05); }
+  .strip figcaption { position: absolute; right: 16px; bottom: 14px; font-family: 'Suez One', serif; font-size: 24px; color: #FFF6E6; text-shadow: 0 2px 14px rgba(0,0,0,.8); }
 
   /* אזורים */
   section { padding: 84px 0; scroll-margin-top: var(--header); }
   .alt { background: var(--surface-2); }
   .sec-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px 40px; margin-bottom: 28px; }
   .eyebrow { color: var(--red); font-weight: 700; font-size: 14px; letter-spacing: .06em; margin-bottom: 8px; }
-  .sec-head h2 { font-size: clamp(32px, 4.4vw, 50px); }
+  .sec-head h2 { font-size: clamp(38px, 6vw, 72px); }
   .sec-head p { color: var(--muted); max-width: 440px; }
 
   /* תפריט */
@@ -216,8 +222,6 @@
   .mbar .call { width: 52px; padding: 0; flex: none; }
 
   @media (max-width: 1020px) {
-    .hero-grid { grid-template-columns: minmax(0, 1fr); }
-    .board-wrap { max-width: 360px; margin: 0 auto; width: 100%; }
     .items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -225,7 +229,6 @@
     .links, .nav-cta { display: none; }
     .deals { grid-template-columns: minmax(0, 1fr); }
     section { padding: 60px 0; }
-    .hero { padding: 36px 0 52px; }
     .lead { font-size: 18px; }
     .mbar { display: flex; }
     body { padding-bottom: 78px; }
@@ -233,9 +236,14 @@
   }
   @media (max-width: 600px) {
     .items, .info { grid-template-columns: minmax(0, 1fr); }
-    .board-wrap { max-width: 290px; }
-    .sticker { width: 92px; height: 92px; font-size: 12px; }
-    .sticker b { font-size: 24px; }
+    .sticker { top: 20px; left: 14px; width: 92px; height: 92px; font-size: 11px; }
+    .sticker b { font-size: 26px; }
+    .strip { grid-template-columns: 1fr 1fr; }
+    .strip figure { height: 180px; }
+    .strip figure:first-child { grid-column: span 2; height: 220px; }
+    .hero { min-height: 600px; }
+    .hero .wrap { padding-top: 130px; padding-bottom: 36px; }
+    .hero::after { background: linear-gradient(to top, rgba(27,14,9,.96) 30%, rgba(27,14,9,.55) 70%, rgba(27,14,9,.25)); }
     .deal { padding: 20px; gap: 16px; }
     .deal-big { width: 72px; height: 72px; font-size: 22px; }
   }
@@ -247,7 +255,8 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .pizza { animation: none; }
+    .hero > img { animation: none; }
+    .strip img { transition: none; }
     dialog.drawer[open] { animation: none; }
   }
 </style>
@@ -297,63 +306,25 @@
 <main id="top">
 
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="status" data-status><span class="dot"></span><span data-status-text>&nbsp;</span></span>
-        <h1 class="display">פיצה בתנור עצים.<br><em>חמה אצלך בבית.</em></h1>
-        <p class="lead">בצק שמתפח 48 שעות, עגבניות איטלקיות ומוצרלה טרייה. נאפה 90 שניות ב-450 מעלות, ויוצא אליך מיד.</p>
-        <div class="cta">
-          <a class="btn btn-red" href="#menu"><svg class="icon" aria-hidden="true"><use href="#i-slice"/></svg>להזמנה מהתפריט</a>
-          <a class="btn btn-ghost" data-href="tel"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span dir="ltr" data-bind="phoneDisplay"></span></a>
-        </div>
-        <div class="facts">
-          <div><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg>משלוח תוך 25–50 דקות</div>
-          <div><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>איסוף עצמי ב-10% הנחה</div>
-          <div><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>תפריט צמחוני וטבעוני</div>
-        </div>
+    <img data-photo="hero" alt="פיצה נאפית בתנור עצים מול אש">
+    <div class="sticker" aria-hidden="true"><span><b>90</b>שניות בתנור</span></div>
+    <div class="wrap">
+      <span class="status" data-status><span class="dot"></span><span data-status-text>&nbsp;</span></span>
+      <h1 class="display">פיצה בתנור עצים.<em>חמה אצלך בבית.</em></h1>
+      <p class="lead">בצק שמתפח 48 שעות, עגבניות איטלקיות ומוצרלה טרייה. נאפה 90 שניות ב-450 מעלות, ויוצא אליך מיד.</p>
+      <div class="cta">
+        <a class="btn btn-red" href="#menu"><svg class="icon" aria-hidden="true"><use href="#i-slice"/></svg>להזמנה מהתפריט</a>
+        <a class="btn btn-ghost" data-href="tel"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span dir="ltr" data-bind="phoneDisplay"></span></a>
       </div>
-
-      <div class="board-wrap" aria-hidden="true">
-        <div class="board">
-          <svg class="pizza" viewBox="0 0 200 200">
-            <defs>
-              <radialGradient id="crust" cx="50%" cy="45%" r="55%"><stop offset="76%" stop-color="#E9B66C"/><stop offset="100%" stop-color="#B8742C"/></radialGradient>
-              <radialGradient id="sauce" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#DC4A3B"/><stop offset="100%" stop-color="#B02E1E"/></radialGradient>
-            </defs>
-            <circle cx="100" cy="100" r="96" fill="url(#crust)"/>
-            <circle cx="72" cy="22" r="5" fill="#8A4A18" opacity=".55"/><circle cx="168" cy="70" r="4" fill="#8A4A18" opacity=".5"/><circle cx="40" cy="160" r="5" fill="#8A4A18" opacity=".5"/><circle cx="150" cy="168" r="4" fill="#8A4A18" opacity=".45"/>
-            <circle cx="100" cy="100" r="80" fill="url(#sauce)"/>
-            <g fill="#F8DC98">
-              <circle cx="70" cy="68" r="17"/><circle cx="124" cy="62" r="15"/><circle cx="142" cy="106" r="18"/>
-              <circle cx="106" cy="142" r="17"/><circle cx="62" cy="124" r="16"/><circle cx="98" cy="100" r="13"/>
-            </g>
-            <g fill="#FFF3D2" opacity=".75">
-              <circle cx="65" cy="63" r="6"/><circle cx="120" cy="58" r="5"/><circle cx="137" cy="101" r="6"/><circle cx="101" cy="137" r="6"/><circle cx="58" cy="120" r="5"/>
-            </g>
-            <g fill="#3D7A39">
-              <ellipse cx="92" cy="72" rx="10" ry="5" transform="rotate(-35 92 72)"/>
-              <ellipse cx="148" cy="84" rx="10" ry="5" transform="rotate(25 148 84)"/>
-              <ellipse cx="84" cy="150" rx="10" ry="5" transform="rotate(15 84 150)"/>
-              <ellipse cx="48" cy="96" rx="9" ry="4.5" transform="rotate(70 48 96)"/>
-              <ellipse cx="122" cy="122" rx="9" ry="4.5" transform="rotate(-50 122 122)"/>
-            </g>
-            <g>
-              <circle cx="110" cy="84" r="5" fill="#2B1D14"/><circle cx="110" cy="84" r="2" fill="#B02E1E"/>
-              <circle cx="78" cy="102" r="5" fill="#2B1D14"/><circle cx="78" cy="102" r="2" fill="#B02E1E"/>
-              <circle cx="130" cy="140" r="5" fill="#2B1D14"/><circle cx="130" cy="140" r="2" fill="#B02E1E"/>
-              <circle cx="86" cy="44" r="5" fill="#2B1D14"/><circle cx="86" cy="44" r="2" fill="#B02E1E"/>
-            </g>
-            <g stroke="rgba(90, 35, 5, .35)" stroke-width="1.6">
-              <line x1="100" y1="5" x2="100" y2="195"/>
-              <line x1="17.7" y1="52.5" x2="182.3" y2="147.5"/>
-              <line x1="17.7" y1="147.5" x2="182.3" y2="52.5"/>
-            </g>
-          </svg>
-        </div>
-        <div class="sticker"><span><b>90</b>שניות בתנור</span></div>
+      <div class="facts">
+        <div><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg>משלוח תוך 25–50 דקות</div>
+        <div><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>איסוף עצמי ב-10% הנחה</div>
+        <div><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>תפריט צמחוני וטבעוני</div>
       </div>
     </div>
   </section>
+
+  <div class="strip" data-strip></div>
 
   <section id="menu" style="padding-bottom:0">
     <div class="wrap">
@@ -414,7 +385,7 @@
       <a data-href="whatsapp">וואטסאפ</a>
       <a data-href="instagram">אינסטגרם</a>
     </nav>
-    <div>© <span data-year></span> · אתר לדוגמה<span data-credit> · נבנה על ידי <span data-bind="builtBy"></span></span></div>
+    <div>© <span data-year></span> · אתר לדוגמה<span data-credit> · נבנה על ידי <span data-bind="builtBy"></span></span> · תמונות להמחשה: Unsplash</div>
   </div>
 </footer>
 
@@ -494,6 +465,15 @@ const CONFIG = {
     { open: "11:00", close: "15:00" },
     { open: "19:30", close: "23:30" }
   ],
+  // תמונות: מזהה של Unsplash, או נתיב לקובץ תמונה של העסק עצמו
+  photos: {
+    hero: "photo-1622880833523-7cf1c0bd4296",
+    strip: [
+      { id: "photo-1724734333243-17c38ef0cdfd", label: "ישר למגש", alt: "משולש פיצה עם גבינה נמתחת" },
+      { id: "photo-1689150911817-3e27168ab6a3", label: "אש עצים",  alt: "פיצה בתוך תנור אבן עם גחלים" },
+      { id: "photo-1579751626657-72bc17010498", label: "בצק 48 שעות", alt: "פיצה נפוליטנית על קרש עץ" }
+    ]
+  },
   minOrder: 60,
   pickupDiscount: 0.10,
   giftOver: 150,
@@ -615,6 +595,14 @@ function renderBasics() {
     if (/^https?:/.test(url)) { a.target = "_blank"; a.rel = "noopener"; }
   });
   $("[data-year]").textContent = new Date().getFullYear();
+}
+
+const photoUrl = (id, w) => id.startsWith("photo-") ? `https://images.unsplash.com/${id}?auto=format&fit=crop&q=70&w=${w}` : id;
+
+function renderPhotos() {
+  $("[data-photo=hero]").src = photoUrl(CONFIG.photos.hero, 1800);
+  $("[data-strip]").innerHTML = CONFIG.photos.strip.map(p => `
+    <figure><img src="${esc(photoUrl(p.id, 900))}" alt="${esc(p.alt)}" loading="lazy"><figcaption>${esc(p.label)}</figcaption></figure>`).join("");
 }
 
 function renderInfo() {
@@ -839,6 +827,7 @@ function addStructuredData() {
 }
 
 renderBasics();
+renderPhotos();
 renderInfo();
 renderMenu();
 wire();
