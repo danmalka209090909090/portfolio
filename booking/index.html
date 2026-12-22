@@ -183,6 +183,7 @@
 
 <dialog data-dialog></dialog>
 
+<script src="../assets/personalize.js"></script>
 <script>
 /* ================================================================
    אפליקציית תורים. כדי להתאים לעסק משנים רק את BUSINESSES.
@@ -641,6 +642,7 @@ function init() {
   window.addEventListener("storage", e => { if (e.key === KEY) { state = load(); render(); } });
   show(location.hash === "#owner" ? "owner" : "book");
 }
+personalize(BIZ);
 init();
 </script>
 </body>

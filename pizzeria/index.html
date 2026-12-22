@@ -7,7 +7,7 @@
 <meta name="description" content="פיצה נפוליטנית בתנור עצים. תפריט מלא, משלוחים ואיסוף עצמי, הזמנה בוואטסאפ בלחיצה.">
 <!-- אתר לדוגמה של עסק בדוי: לא לאנדקס בגוגל. באתר של לקוח אמיתי מוחקים את השורה הזאת -->
 <meta name="robots" content="noindex">
-<meta property="og:title" content="FUMO · פיצה בתנור עצים">
+<meta property="og:title" content="דוגמה לאתר פיצרייה · Dan Studio">
 <meta property="og:description" content="תפריט מלא, משלוחים ואיסוף עצמי. מזמינים בוואטסאפ בלחיצה.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://images.unsplash.com/photo-1622880833523-7cf1c0bd4296?auto=format&fit=crop&w=1200&h=630&q=70">
@@ -440,6 +440,7 @@
 
 <div class="toast" role="status" aria-live="polite" data-toast></div>
 
+<script src="../assets/personalize.js"></script>
 <script>
 /* ================================================================
    כדי להתאים את האתר לפיצרייה אחרת משנים רק את CONFIG:
@@ -826,6 +827,7 @@ function addStructuredData() {
   document.head.appendChild(s);
 }
 
+personalize(CONFIG);
 renderBasics();
 renderPhotos();
 renderInfo();
@@ -833,7 +835,7 @@ renderMenu();
 wire();
 renderStatus();
 renderCart();
-addStructuredData();
+if (!DEMO_NAME) addStructuredData();
 setInterval(renderStatus, 60000);
 </script>
 </body>
