@@ -207,7 +207,7 @@
   .sent { padding: 16px; border-radius: 14px; background: var(--green-soft); border: 1px solid #CFE2C8; display: grid; gap: 10px; }
 
   /* הודעה קופצת */
-  .toast { position: fixed; left: 50%; bottom: 28px; z-index: 70; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 12px 20px; border-radius: 999px; background: var(--text); color: #fff; font-size: 15px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,.2); transition: opacity .25s, transform .25s; white-space: nowrap; max-width: calc(100% - 32px); overflow: hidden; text-overflow: ellipsis; }
+  .toast { position: fixed; left: 50%; bottom: 28px; z-index: 70; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 12px 20px; border-radius: 999px; background: var(--text); color: #fff; font-size: 15px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,.2); transition: opacity .25s, transform .25s; width: max-content; max-width: calc(100% - 32px); text-align: center; border: 1px solid rgba(255,255,255,.45); }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   footer { border-top: 1px solid var(--line); padding: 40px 0; font-size: 14px; color: var(--muted); }
@@ -315,6 +315,7 @@
       <div class="cta">
         <a class="btn btn-red" href="#menu"><svg class="icon" aria-hidden="true"><use href="#i-pita"/></svg>להזמנה מהתפריט</a>
         <a class="btn btn-ghost" data-href="tel"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span dir="ltr" data-bind="phoneDisplay"></span></a>
+        <button class="btn btn-ghost" type="button" data-wolt>להזמנה בוולט</button>
       </div>
       <div class="facts">
         <div><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg>משלוח תוך 25–45 דקות</div>
@@ -357,6 +358,7 @@
         <div class="card">
           <h3 class="card-title"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg>אזורי משלוח</h3>
           <ul class="rows" data-areas></ul>
+          <button class="btn btn-ghost btn-sm" type="button" data-wolt style="margin-top:16px">להזמנה בוולט</button>
         </div>
         <div class="card">
           <h3 class="card-title"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>שעות פתיחה</h3>
@@ -455,6 +457,8 @@ const CONFIG = {
   street: "רחוב הדוגמה 8",
   city: "תל אביב",
   instagram: "",
+  // קישור לעמוד העסק בוולט. "demo" = כפתור להמחשה בלבד, ריק = בלי כפתור
+  wolt: "demo",
   timeZone: "Asia/Jerusalem",
   // 0 = ראשון ... 6 = שבת (מוצאי שבת). null = סגור
   hours: [
@@ -595,6 +599,12 @@ function renderBasics() {
     if (!url) { a.remove(); return; }
     a.href = url;
     if (/^https?:/.test(url)) { a.target = "_blank"; a.rel = "noopener"; }
+  });
+  $$("[data-wolt]").forEach(b => {
+    if (!CONFIG.wolt) { b.hidden = true; return; }
+    b.addEventListener("click", () => CONFIG.wolt === "demo"
+      ? toast("זו דוגמה. באתר של העסק הכפתור יוביל לעמוד שלו בוולט")
+      : window.open(CONFIG.wolt, "_blank", "noopener"));
   });
   $("[data-year]").textContent = new Date().getFullYear();
 }
@@ -791,7 +801,7 @@ function toast(text) {
   el.textContent = text;
   el.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  toastTimer = setTimeout(() => el.classList.remove("show"), text.length > 40 ? 4000 : 2200);
 }
 
 function wire() {
