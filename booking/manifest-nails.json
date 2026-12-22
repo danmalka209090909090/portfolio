@@ -1,0 +1,25 @@
+{
+  "name": "NOA Nails · תורים",
+  "short_name": "NOA",
+  "lang": "he",
+  "dir": "rtl",
+  "id": "./?biz=nails",
+  "start_url": "./?biz=nails",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF5F6",
+  "theme_color": "#FBF5F6",
+  "icons": [
+    {
+      "src": "icons/nails-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/nails-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

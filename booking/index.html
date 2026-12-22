@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>אפליקציית תורים · הדגמה · Dan Studio</title>
+<meta name="description" content="הדגמה של אפליקציית תורים למספרות ולסטודיו לציפורניים: קביעת תור אונליין ויומן לבעל העסק.">
+<!-- עסק בדוי: לא לאנדקס בגוגל -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E0F11" data-theme>
+<link rel="manifest" href="manifest-barber.json" data-manifest>
+<link rel="icon" href="icons/barber-192.png" data-icon>
+<link rel="apple-touch-icon" href="icons/barber-180.png" data-touch>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0E0F11; --surface:#17191E; --surface-2:#1F2229; --line:#2C3039; --text:#F3EEE6; --muted:#A9A49B; --accent:#D4A84B; --accent-ink:#17120A; --ok:#7FD49B; --bad:#F08A7E; }
+  body[data-biz="nails"] { --bg:#FBF5F6; --surface:#FFFFFF; --surface-2:#F7E9ED; --line:#EBD8DE; --text:#2E1B24; --muted:#83666F; --accent:#A83A62; --accent-ink:#FFFFFF; --ok:#1F7A45; --bad:#B3372B; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Heebo',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; min-height:100vh; -webkit-text-size-adjust:100%; }
+  a { color:inherit; text-decoration:none; }
+  button, input, select { font:inherit; color:inherit; }
+  button { cursor:pointer; background:none; border:0; }
+  [hidden] { display:none !important; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:8px; }
+
+  .demo { font-size:13px; text-align:center; padding:7px 14px; background:var(--accent); color:var(--accent-ink); font-weight:500; }
+  .demo a { font-weight:800; text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
+
+  .app { max-width:560px; margin:0 auto; padding:0 16px 110px; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 0 12px; }
+  .biz { display:flex; align-items:center; gap:12px; min-width:0; }
+  .mark { width:46px; height:46px; flex:none; border-radius:14px; display:grid; place-items:center; background:var(--accent); color:var(--accent-ink); font:400 24px 'Secular One',sans-serif; }
+  .biz strong { display:block; font:400 21px 'Secular One',sans-serif; line-height:1.15; }
+  .biz small { color:var(--muted); font-size:13px; }
+  .role { flex:none; font-size:13px; font-weight:700; border:1.5px solid var(--line); border-radius:999px; padding:8px 14px; }
+  .role:hover { border-color:var(--accent); }
+
+  .switch { display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; border-radius:999px; background:var(--surface-2); margin-bottom:8px; }
+  .switch a { text-align:center; padding:7px; border-radius:999px; font-size:14px; }
+  .switch a[aria-current="page"] { background:var(--surface); font-weight:700; box-shadow:0 1px 4px rgba(0,0,0,.18); }
+
+  h2.h { font-size:17px; font-weight:800; margin:24px 0 10px; }
+  .list { display:grid; gap:10px; }
+  .pick { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; text-align:right; padding:14px 16px; border-radius:16px; background:var(--surface); border:1.5px solid var(--line); }
+  .pick[aria-pressed="true"] { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+  .pick b { display:block; font-size:16px; }
+  .pick small { color:var(--muted); font-size:13px; }
+  .price { font-weight:800; white-space:nowrap; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { min-height:42px; padding:8px 18px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); font-size:15px; }
+  .chip[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); font-weight:700; }
+  .days { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; scrollbar-width:thin; }
+  .day { flex:none; width:64px; padding:10px 0; border-radius:16px; background:var(--surface); border:1.5px solid var(--line); text-align:center; line-height:1.25; }
+  .day small { display:block; font-size:12px; color:var(--muted); }
+  .day b { display:block; font-size:19px; }
+  .day[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  .day[aria-pressed="true"] small { color:inherit; }
+  .day:disabled { opacity:.38; cursor:default; }
+  .part { font-size:13px; color:var(--muted); margin:14px 0 8px; }
+  .slots { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+  .slot { height:44px; border-radius:12px; border:1.5px solid var(--line); background:var(--surface); font-weight:500; direction:ltr; }
+  .slot[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); font-weight:800; }
+  .empty { padding:22px; border-radius:16px; border:1.5px dashed var(--line); text-align:center; color:var(--muted); margin-top:12px; }
+  .empty .btn { margin-top:12px; }
+
+  .field { display:grid; gap:6px; margin-bottom:12px; min-width:0; }
+  .field label { font-size:14px; color:var(--muted); }
+  input, select { width:100%; height:50px; padding:0 14px; border-radius:12px; border:1.5px solid var(--line); background:var(--surface); font-size:16px; }
+  input:focus, select:focus { outline:none; border-color:var(--accent); }
+  .summary { padding:14px 16px; border-radius:14px; background:var(--surface-2); font-weight:500; margin-bottom:12px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:50px; padding:10px 22px; border-radius:999px; background:var(--accent); color:var(--accent-ink); font-weight:800; border:1.5px solid var(--accent); }
+  .btn.full { width:100%; }
+  .btn.alt { background:transparent; color:var(--text); border-color:var(--line); font-weight:700; }
+  .btn.sm { min-height:36px; padding:4px 12px; font-size:13px; font-weight:700; }
+  .err { color:var(--bad); font-size:14px; margin-bottom:10px; font-weight:500; }
+  .err:empty { display:none; }
+  .fine { font-size:12.5px; color:var(--muted); text-align:center; margin-top:10px; }
+
+  .done { text-align:center; padding-top:30px; }
+  .tick { width:72px; height:72px; border-radius:50%; margin:0 auto 14px; display:grid; place-items:center; font-size:34px; font-weight:800; background:var(--surface-2); color:var(--ok); }
+  .done h2 { font:400 30px 'Secular One',sans-serif; }
+  .done .card { margin:18px 0; text-align:right; }
+  .stack { display:grid; gap:10px; }
+
+  .card { padding:16px; border-radius:18px; background:var(--surface); border:1px solid var(--line); }
+  .row { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .time { font-size:22px; font-weight:800; direction:ltr; }
+  .muted { color:var(--muted); font-size:13.5px; }
+  .actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+  .tag { font-size:11.5px; font-weight:700; padding:2px 9px; border-radius:999px; background:var(--surface-2); white-space:nowrap; }
+  .tag.ok { color:var(--ok); } .tag.bad { color:var(--bad); }
+
+  .note { font-size:13px; padding:10px 14px; border-radius:12px; border:1px dashed var(--accent); margin:10px 0; }
+  .datenav { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:16px 0 12px; }
+  .datenav button { width:44px; height:44px; border-radius:12px; border:1.5px solid var(--line); font-size:20px; }
+  .datenav strong { font-size:18px; }
+  .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+  .stat { padding:12px 8px; border-radius:14px; background:var(--surface); border:1px solid var(--line); text-align:center; }
+  .stat b { display:block; font-size:22px; font-weight:800; }
+  .stat small { color:var(--muted); font-size:12px; line-height:1.3; display:block; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0; }
+  .linkbtn { display:block; margin:20px auto 0; font-size:13px; color:var(--muted); text-decoration:underline; }
+
+  .tabs { position:fixed; z-index:20; bottom:0; left:0; right:0; display:grid; grid-template-columns:1fr 1fr; max-width:560px; margin:0 auto; background:var(--surface); border-top:1px solid var(--line); padding:8px 12px calc(8px + env(safe-area-inset-bottom)); gap:8px; }
+  .tabs button { min-height:46px; border-radius:14px; font-weight:700; color:var(--muted); }
+  .tabs button[aria-selected="true"] { background:var(--surface-2); color:var(--text); }
+
+  dialog { width:min(480px,calc(100% - 24px)); margin:auto; border:1px solid var(--line); border-radius:22px; background:var(--bg); color:var(--text); padding:22px; max-height:calc(100dvh - 24px); }
+  dialog::backdrop { background:rgba(0,0,0,.55); }
+  dialog h3 { font-size:19px; margin-bottom:14px; }
+  .check { display:flex; gap:10px; align-items:center; margin-bottom:12px; font-size:15px; }
+  .check input { width:20px; height:20px; accent-color:var(--accent); }
+
+  @media (max-width:380px) { .slots { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+</style>
+</head>
+<body data-biz="barber">
+
+<div class="demo">הדגמה: העסק והתורים בדויים · <a href="../request/?demo=booking">רוצים אפליקציה כזאת? ←</a></div>
+
+<div class="app">
+  <header class="top">
+    <div class="biz">
+      <span class="mark" data-mark></span>
+      <div><strong><bdi data-name></bdi></strong><small data-tagline></small></div>
+    </div>
+    <button type="button" class="role" data-role>כניסת בעל העסק</button>
+  </header>
+
+  <nav class="switch" aria-label="סוג העסק בהדגמה">
+    <a href="?biz=barber" data-biz-link="barber">מספרה</a>
+    <a href="?biz=nails" data-biz-link="nails">ציפורניים</a>
+  </nav>
+
+  <main>
+    <section data-view="book">
+      <div data-flow>
+        <h2 class="h">איזה שירות?</h2>
+        <div class="list" data-services></div>
+        <h2 class="h">אצל מי?</h2>
+        <div class="chips" data-staff></div>
+        <h2 class="h">מתי?</h2>
+        <div class="days" data-days></div>
+        <div data-slots></div>
+        <div data-details hidden>
+          <h2 class="h">הפרטים שלכם</h2>
+          <form data-book-form novalidate>
+            <div class="field"><label for="c-name">שם</label><input id="c-name" autocomplete="name"></div>
+            <div class="field"><label for="c-phone">טלפון</label><input id="c-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX"></div>
+            <p class="summary" data-summary></p>
+            <p class="err" data-err role="alert"></p>
+            <button type="submit" class="btn full">אישור התור</button>
+            <p class="fine" data-fine></p>
+          </form>
+        </div>
+      </div>
+      <div class="done" data-done hidden></div>
+    </section>
+
+    <section data-view="mine" hidden></section>
+    <section data-view="owner" hidden></section>
+  </main>
+</div>
+
+<nav class="tabs" data-tabs>
+  <button type="button" data-tab="book" aria-selected="true">קביעת תור</button>
+  <button type="button" data-tab="mine" aria-selected="false">התורים שלי <span data-count></span></button>
+</nav>
+
+<dialog data-dialog></dialog>
+
+<script>
+/* ================================================================
+   אפליקציית תורים. כדי להתאים לעסק משנים רק את BUSINESSES.
+   בהדגמה הנתונים נשמרים בדפדפן (localStorage). לעסק אמיתי מחליפים
+   את load/save במסד נתונים משותף, ומוסיפים התחברות לבעל העסק.
+   ================================================================ */
+const BUSINESSES = {
+  barber: {
+    name: "BLADE & CO.", tagline: "מספרת גברים", letter: "B", themeColor: "#0E0F11",
+    phoneIntl: "972500000000", address: "רחוב הדוגמה 12, תל אביב",
+    staff: [{ id: "s1", name: "דני" }, { id: "s2", name: "יוסי" }],
+    // 0 = ראשון ... 6 = שבת. null = סגור
+    hours: [["09:00","20:00"], ["09:00","20:00"], ["09:00","20:00"], ["09:00","20:00"], ["09:00","21:00"], ["08:00","14:00"], null],
+    services: [
+      { id: "cut",   name: "תספורת גבר",   minutes: 40, price: 80 },
+      { id: "fade",  name: "פייד מדויק",    minutes: 45, price: 90 },
+      { id: "combo", name: "תספורת וזקן",   minutes: 60, price: 120 },
+      { id: "beard", name: "עיצוב זקן",     minutes: 25, price: 50 }
+    ],
+    demoNames: ["אורי ל.", "תומר ב.", "איתי ש.", "עומר כ.", "נדב מ.", "ליאור פ."]
+  },
+  nails: {
+    name: "NOA Nails", tagline: "סטודיו לציפורניים", letter: "N", themeColor: "#FBF5F6",
+    phoneIntl: "972500000000", address: "שדרות הדוגמה 8, רמת גן",
+    staff: [{ id: "s1", name: "נועה" }, { id: "s2", name: "שיר" }],
+    hours: [["10:00","19:00"], ["10:00","19:00"], ["10:00","19:00"], ["10:00","19:00"], ["10:00","20:00"], ["09:00","14:00"], null],
+    services: [
+      { id: "gel",   name: "מניקור ג׳ל",        minutes: 60, price: 120 },
+      { id: "pedi",  name: "פדיקור",             minutes: 50, price: 140 },
+      { id: "build", name: "בניית ציפורניים",    minutes: 100, price: 240 },
+      { id: "fill",  name: "מילוי",              minutes: 75, price: 180 },
+      { id: "off",   name: "הסרה וטיפוח",        minutes: 30, price: 50 }
+    ],
+    demoNames: ["מאיה ר.", "יעל ס.", "רוני א.", "טל ד.", "עדי נ.", "הילה ג."]
+  }
+};
+
+const TIME_ZONE = "Asia/Jerusalem";
+const CANCEL_HOURS = 3;   // עד כמה שעות לפני התור הלקוח יכול לבטל
+const STEP = 30;          // שעות ההתחלה מוצעות כל חצי שעה
+const DAYS_AHEAD = 14;
+const DAY_NAMES = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
+const DAY_SHORT = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "שבת"];
+
+const BIZ_ID = new URLSearchParams(location.search).get("biz") === "nails" ? "nails" : "barber";
+const BIZ = BUSINESSES[BIZ_ID];
+const KEY = `ds-booking-v1-${BIZ_ID}`;
+
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pad = n => String(n).padStart(2, "0");
+const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const clock = m => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+const serviceById = id => BIZ.services.find(s => s.id === id);
+const staffName = id => (BIZ.staff.find(s => s.id === id) || {}).name || "כל הצוות";
+const validPhone = p => /^0\d{8,9}$/.test(p.replace(/\D/g, ""));
+const intlPhone = p => "972" + p.replace(/\D/g, "").slice(1);
+const waLink = (phone, text) => `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+// ---------- תאריכים (לפי שעון ישראל) ----------
+function now() {
+  const p = new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+  const g = t => p.find(x => x.type === t).value;
+  return { date: `${g("year")}-${g("month")}-${g("day")}`, min: Number(g("hour")) * 60 + Number(g("minute")) };
+}
+const asUTC = d => { const [y, m, day] = d.split("-").map(Number); return new Date(Date.UTC(y, m - 1, day, 12)); };
+const addDays = (d, n) => { const x = asUTC(d); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const weekday = d => asUTC(d).getUTCDay();
+const shortDate = d => `${Number(d.slice(8))}.${Number(d.slice(5, 7))}`;
+function longDate(d) {
+  const today = now().date;
+  const prefix = d === today ? "היום" : d === addDays(today, 1) ? "מחר" : `יום ${DAY_NAMES[weekday(d)]}`;
+  return `${prefix}, ${shortDate(d)}`;
+}
+const hoursFor = d => { const h = BIZ.hours[weekday(d)]; return h ? { open: toMin(h[0]), close: toMin(h[1]) } : null; };
+
+// ---------- נתונים ----------
+function load() {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!s || !Array.isArray(s.appointments)) s = { appointments: [], blocks: [], myIds: [], seededOn: "" };
+  return s;
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+let state = load();
+
+const overlaps = (aStart, aLen, bStart, bLen) => aStart < bStart + bLen && bStart < aStart + aLen;
+
+function staffIsFree(date, staffId, start, minutes, allowPast) {
+  const h = hoursFor(date);
+  if (!h || start < h.open || start + minutes > h.close) return false;
+  const n = now();
+  if (!allowPast && (date < n.date || (date === n.date && start <= n.min))) return false;
+  if (state.blocks.some(b => b.date === date && (b.staffId === "all" || b.staffId === staffId) && overlaps(start, minutes, b.start, b.end - b.start))) return false;
+  return !state.appointments.some(a => a.date === date && a.staffId === staffId && a.status !== "cancelled" && overlaps(start, minutes, a.start, a.minutes));
+}
+
+// מי מהצוות ייקח את התור: מי שנבחר, או הפנוי עם הכי פחות תורים באותו יום
+function pickStaff(date, start, minutes, pref) {
+  const free = BIZ.staff.filter(s => (pref === "any" || s.id === pref) && staffIsFree(date, s.id, start, minutes));
+  const load = id => state.appointments.filter(a => a.date === date && a.staffId === id && a.status !== "cancelled").length;
+  free.sort((a, b) => load(a.id) - load(b.id));
+  return free.length ? free[0].id : null;
+}
+
+function slotsFor(date, serviceId, pref) {
+  const h = hoursFor(date), service = serviceById(serviceId);
+  if (!h || !service) return [];
+  const out = [];
+  for (let t = h.open; t + service.minutes <= h.close; t += STEP) if (pickStaff(date, t, service.minutes, pref)) out.push(t);
+  return out;
+}
+
+function firstOpenDate(serviceId, pref, from) {
+  for (let i = 0; i < DAYS_AHEAD; i++) {
+    const d = addDays(now().date, i);
+    if (d >= from && slotsFor(d, serviceId, pref).length) return d;
+  }
+  return null;
+}
+
+function addAppointment(data) {
+  const service = serviceById(data.serviceId);
+  const a = { id: uid(), status: "booked", minutes: service.minutes, price: service.price, ...data };
+  state.appointments.push(a);
+  return a;
+}
+
+// תורים לדוגמה, מתחדשים כל יום כדי שהיומן לא יהיה ריק
+function seed() {
+  const today = now().date;
+  if (state.seededOn === today) return;
+  state.appointments = state.appointments.filter(a => !a.seed);
+  const plan = [["10:00", 0, 0], ["11:30", 1, 1], ["13:00", 0, 2], ["16:00", 1, 0], ["17:30", 0, 1]];
+  for (let day = 0; day < 4; day++) {
+    const date = addDays(today, day);
+    plan.forEach(([time, staffIndex, serviceIndex], i) => {
+      if ((day + i) % 3 === 2) return;
+      const staffId = BIZ.staff[staffIndex].id, service = BIZ.services[serviceIndex], start = toMin(time);
+      if (!staffIsFree(date, staffId, start, service.minutes, true)) return;
+      addAppointment({ date, start, staffId, serviceId: service.id, name: BIZ.demoNames[(day * 2 + i) % BIZ.demoNames.length], phone: `050-000-000${i + 1}`, source: "online", seed: true });
+    });
+  }
+  state.seededOn = today;
+  save();
+}
+
+// ---------- בחירות הלקוח ----------
+const sel = { service: BIZ.services[0].id, staff: "any", date: null, time: null };
+let pendingCancel = null;
+
+function renderServices() {
+  $("[data-services]").innerHTML = BIZ.services.map(s => `
+    <button type="button" class="pick" data-service="${s.id}" aria-pressed="${sel.service === s.id}">
+      <span><b>${esc(s.name)}</b><small>${s.minutes} דקות</small></span><span class="price">${s.price} ₪</span>
+    </button>`).join("");
+}
+function renderStaff() {
+  $("[data-staff]").innerHTML = [{ id: "any", name: "כל מי שפנוי" }, ...BIZ.staff].map(s =>
+    `<button type="button" class="chip" data-staff-id="${s.id}" aria-pressed="${sel.staff === s.id}">${esc(s.name)}</button>`).join("");
+}
+function renderDays() {
+  const today = now().date;
+  $("[data-days]").innerHTML = Array.from({ length: DAYS_AHEAD }, (_, i) => {
+    const d = addDays(today, i), open = !!hoursFor(d);
+    return `<button type="button" class="day" data-date="${d}" ${open ? "" : "disabled"} aria-pressed="${sel.date === d}">
+      <small>${i === 0 ? "היום" : DAY_SHORT[weekday(d)]}</small><b>${Number(d.slice(8))}</b><small>${open ? "" : "סגור"}&nbsp;</small></button>`;
+  }).join("");
+}
+function renderSlots() {
+  const box = $("[data-slots]");
+  const slots = sel.date ? slotsFor(sel.date, sel.service, sel.staff) : [];
+  if (sel.time !== null && !slots.includes(sel.time)) sel.time = null;
+  if (!slots.length) {
+    const next = firstOpenDate(sel.service, sel.staff, sel.date ? addDays(sel.date, 1) : now().date);
+    box.innerHTML = `<div class="empty">אין תורים פנויים ביום הזה.${next ? `<br><button type="button" class="btn sm" data-jump="${next}">לתור הקרוב: ${longDate(next)}</button>` : ""}</div>`;
+  } else {
+    const parts = [["בוקר", t => t < 720], ["צהריים", t => t >= 720 && t < 1020], ["ערב", t => t >= 1020]];
+    box.innerHTML = parts.map(([label, test]) => {
+      const list = slots.filter(test);
+      return list.length ? `<div class="part">${label}</div><div class="slots">${list.map(t =>
+        `<button type="button" class="slot" data-time="${t}" aria-pressed="${sel.time === t}">${clock(t)}</button>`).join("")}</div>` : "";
+    }).join("");
+  }
+  renderDetails();
+}
+function renderDetails() {
+  const box = $("[data-details]");
+  box.hidden = sel.time === null;
+  if (box.hidden) return;
+  const s = serviceById(sel.service);
+  $("[data-summary]").textContent = `${s.name} · ${longDate(sel.date)} בשעה ${clock(sel.time)} · ${s.price} ₪${sel.staff === "any" ? "" : " · אצל " + staffName(sel.staff)}`;
+  $("[data-fine]").textContent = `אפשר לבטל עד ${CANCEL_HOURS} שעות לפני התור. בהדגמה הפרטים נשמרים רק בדפדפן שלכם.`;
+}
+
+function submitBooking(e) {
+  e.preventDefault();
+  const err = $("[data-err]"), name = $("#c-name").value.trim(), phone = $("#c-phone").value.trim();
+  err.textContent = "";
+  if (name.length < 2) { err.textContent = "נא לכתוב שם."; $("#c-name").focus(); return; }
+  if (!validPhone(phone)) { err.textContent = "נא לכתוב טלפון תקין: 9 או 10 ספרות שמתחילות ב-0."; $("#c-phone").focus(); return; }
+  state = load();   // אולי מישהו תפס את השעה בינתיים
+  const service = serviceById(sel.service);
+  const staffId = pickStaff(sel.date, sel.time, service.minutes, sel.staff);
+  if (!staffId) { sel.time = null; renderSlots(); $("[data-slots]").insertAdjacentHTML("afterbegin", '<p class="err" role="alert">השעה הזאת נתפסה בינתיים. בחרו שעה אחרת.</p>'); return; }
+  const a = addAppointment({ date: sel.date, start: sel.time, staffId, serviceId: service.id, name, phone, source: "online" });
+  state.myIds.push(a.id);
+  save();
+  showDone(a);
+}
+
+function showDone(a) {
+  const s = serviceById(a.serviceId);
+  const text = `היי ${BIZ.name}, קבעתי תור באפליקציה:\n${s.name}\n${longDate(a.date)} בשעה ${clock(a.start)}\nאצל ${staffName(a.staffId)}\nשם: ${a.name}`;
+  $("[data-flow]").hidden = true;
+  const box = $("[data-done]");
+  box.hidden = false;
+  box.innerHTML = `
+    <div class="tick" aria-hidden="true">✓</div>
+    <h2>התור נקבע!</h2>
+    <div class="card">
+      <div class="row"><b>${esc(s.name)}</b><span class="price">${a.price} ₪</span></div>
+      <div>${longDate(a.date)} בשעה <b dir="ltr">${clock(a.start)}</b> · אצל ${esc(staffName(a.staffId))}</div>
+      <div class="muted">${esc(BIZ.address)}</div>
+    </div>
+    <div class="stack">
+      <button type="button" class="btn full" data-ics="${a.id}">הוספה ליומן</button>
+      <a class="btn alt full" href="${waLink(BIZ.phoneIntl, text)}" target="_blank" rel="noopener">שליחה לוואטסאפ של העסק</a>
+      <button type="button" class="btn alt full" data-again>קביעת תור נוסף</button>
+    </div>
+    <p class="fine">אפשר להוסיף את האפליקציה למסך הבית דרך תפריט הדפדפן.</p>`;
+  renderCount();
+  window.scrollTo(0, 0);
+}
+
+function downloadIcs(a) {
+  const s = serviceById(a.serviceId);
+  const stamp = (date, min) => `${date.replace(/-/g, "")}T${pad(Math.floor(min / 60))}${pad(min % 60)}00`;
+  const clean = v => String(v).replace(/([,;\\])/g, "\\$1");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Dan Studio//Booking//HE", "BEGIN:VEVENT",
+    `UID:${a.id}@dan-studio`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d{3}/g, "")}`,
+    `DTSTART:${stamp(a.date, a.start)}`, `DTEND:${stamp(a.date, a.start + a.minutes)}`,
+    `SUMMARY:${clean(s.name + " · " + BIZ.name)}`, `LOCATION:${clean(BIZ.address)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+  link.download = "appointment.ics";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+// ---------- התורים שלי ----------
+function myUpcoming() {
+  const n = now();
+  return state.appointments
+    .filter(a => state.myIds.includes(a.id) && a.status === "booked" && (a.date > n.date || (a.date === n.date && a.start + a.minutes > n.min)))
+    .sort((a, b) => a.date.localeCompare(b.date) || a.start - b.start);
+}
+function hoursUntil(a) {
+  const n = now();
+  return ((asUTC(a.date) - asUTC(n.date)) / 60000 + a.start - n.min) / 60;
+}
+function renderCount() { const c = myUpcoming().length; $("[data-count]").textContent = c ? `(${c})` : ""; }
+function renderMine() {
+  const list = myUpcoming();
+  $('[data-view="mine"]').innerHTML = `<h2 class="h">התורים שלי</h2>` + (list.length ? `<div class="list">${list.map(a => `
+    <div class="card">
+      <div class="row"><div><b>${esc(serviceById(a.serviceId).name)}</b><div class="muted">${longDate(a.date)} · אצל ${esc(staffName(a.staffId))}</div></div><span class="time">${clock(a.start)}</span></div>
+      <div class="actions">
+        <button type="button" class="btn alt sm" data-ics="${a.id}">הוספה ליומן</button>
+        ${hoursUntil(a) < CANCEL_HOURS
+          ? `<a class="btn alt sm" href="tel:+${BIZ.phoneIntl}">לביטול התקשרו לעסק</a>`
+          : pendingCancel === a.id
+            ? `<button type="button" class="btn sm" data-cancel-yes="${a.id}">כן, לבטל את התור</button><button type="button" class="btn alt sm" data-cancel-no>לא</button>`
+            : `<button type="button" class="btn alt sm" data-cancel="${a.id}">ביטול התור</button>`}
+      </div>
+    </div>`).join("")}</div>` : `<div class="empty">אין לכם תורים קרובים.<br><button type="button" class="btn sm" data-go-book>לקביעת תור</button></div>`);
+}
+
+// ---------- יומן בעל העסק ----------
+const owner = { date: now().date, staff: "all" };
+
+function renderOwner() {
+  const d = owner.date, inStaff = x => owner.staff === "all" || x.staffId === owner.staff || x.staffId === "all";
+  const day = state.appointments.filter(a => a.date === d && a.status !== "cancelled" && inStaff(a));
+  const blocks = state.blocks.filter(b => b.date === d && inStaff(b));
+  const today = now().date;
+  const week = state.appointments.filter(a => a.status !== "cancelled" && a.date >= today && a.date < addDays(today, 7) && inStaff(a)).length;
+  const revenue = day.filter(a => a.status !== "noshow").reduce((sum, a) => sum + a.price, 0);
+  const rows = [...day.map(a => ({ kind: "a", start: a.start, x: a })), ...blocks.map(b => ({ kind: "b", start: b.start, x: b }))].sort((a, b) => a.start - b.start);
+
+  const appointmentRow = a => {
+    const status = a.status === "done" ? '<span class="tag ok">הגיע</span>' : a.status === "noshow" ? '<span class="tag bad">לא הגיע</span>' : a.source === "manual" ? '<span class="tag">נוסף ידנית</span>' : '<span class="tag">נקבע באפליקציה</span>';
+    const reminder = `היי ${a.name}, תזכורת מ-${BIZ.name}: יש לך תור ל${serviceById(a.serviceId).name} ${longDate(a.date)} בשעה ${clock(a.start)}. נתראה!`;
+    return `<div class="card">
+      <div class="row"><div><b>${esc(a.name)}</b> ${status}<div class="muted">${esc(serviceById(a.serviceId).name)} · ${esc(staffName(a.staffId))} · ${a.price} ₪</div></div><span class="time">${clock(a.start)}</span></div>
+      <div class="actions">
+        ${a.phone ? `<a class="btn alt sm" href="${waLink(intlPhone(a.phone), reminder)}" target="_blank" rel="noopener">תזכורת בוואטסאפ</a><a class="btn alt sm" href="tel:${esc(a.phone.replace(/\D/g, ""))}">חיוג</a>` : ""}
+        ${a.status === "booked" ? `<button type="button" class="btn alt sm" data-status="done" data-id="${a.id}">הגיע</button><button type="button" class="btn alt sm" data-status="noshow" data-id="${a.id}">לא הגיע</button>` : `<button type="button" class="btn alt sm" data-status="booked" data-id="${a.id}">ביטול סימון</button>`}
+        ${pendingCancel === a.id
+          ? `<button type="button" class="btn sm" data-cancel-yes="${a.id}">כן, לבטל</button><button type="button" class="btn alt sm" data-cancel-no>לא</button>`
+          : `<button type="button" class="btn alt sm" data-cancel="${a.id}">ביטול התור</button>`}
+      </div>
+    </div>`;
+  };
+  const blockRow = b => `<div class="card"><div class="row"><div><b>חסום</b><div class="muted">${esc(staffName(b.staffId))}</div></div><span class="time">${clock(b.start)}–${clock(b.end)}</span></div>
+    <div class="actions"><button type="button" class="btn alt sm" data-unblock="${b.id}">שחרור</button></div></div>`;
+
+  $('[data-view="owner"]').innerHTML = `
+    <p class="note">בהדגמה הכניסה פתוחה. אצל עסק אמיתי רק בעל העסק נכנס, עם התחברות.</p>
+    <div class="datenav">
+      <button type="button" data-shift="-1" aria-label="היום הקודם">›</button>
+      <strong>${longDate(d)}</strong>
+      <button type="button" data-shift="1" aria-label="היום הבא">‹</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>${day.length}</b><small>תורים ביום</small></div>
+      <div class="stat"><b>${revenue} ₪</b><small>הכנסה צפויה</small></div>
+      <div class="stat"><b>${week}</b><small>תורים ב-7 הימים הקרובים</small></div>
+    </div>
+    <div class="chips">${[{ id: "all", name: "כל הצוות" }, ...BIZ.staff].map(s => `<button type="button" class="chip" data-owner-staff="${s.id}" aria-pressed="${owner.staff === s.id}">${esc(s.name)}</button>`).join("")}</div>
+    <div class="two">
+      <button type="button" class="btn" data-open="add">+ תור חדש</button>
+      <button type="button" class="btn alt" data-open="block">חסימת שעות</button>
+    </div>
+    <div class="list">${rows.map(r => r.kind === "a" ? appointmentRow(r.x) : blockRow(r.x)).join("") || `<div class="empty">${hoursFor(d) ? "אין תורים ביום הזה." : "העסק סגור ביום הזה."}</div>`}</div>
+    <button type="button" class="linkbtn" data-reset>איפוס נתוני ההדגמה</button>`;
+}
+
+// ---------- חלונות: תור ידני וחסימה ----------
+function openDialog(kind) {
+  const dlg = $("[data-dialog]");
+  const staffOptions = BIZ.staff.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+  const foot = label => `<p class="err" data-derr role="alert"></p><div class="two"><button type="submit" class="btn">${label}</button><button type="button" class="btn alt" data-close>סגירה</button></div>`;
+  if (kind === "add") {
+    dlg.innerHTML = `<form data-form="add" novalidate><h3>תור חדש · ${longDate(owner.date)}</h3>
+      <div class="field"><label for="d-service">שירות</label><select id="d-service">${BIZ.services.map(s => `<option value="${s.id}">${esc(s.name)} (${s.minutes} דק׳)</option>`).join("")}</select></div>
+      <div class="field"><label for="d-staff">אצל</label><select id="d-staff">${staffOptions}</select></div>
+      <div class="field"><label for="d-time">שעה</label><select id="d-time"></select></div>
+      <div class="field"><label for="d-name">שם הלקוח</label><input id="d-name"></div>
+      <div class="field"><label for="d-phone">טלפון (לא חובה)</label><input id="d-phone" type="tel" inputmode="tel"></div>
+      ${foot("שמירת התור")}</form>`;
+    fillTimes();
+  } else {
+    const h = hoursFor(owner.date) || { open: 540, close: 1020 };
+    const options = chosen => Array.from({ length: (h.close - h.open) / STEP + 1 }, (_, i) => h.open + i * STEP).map(t => `<option value="${t}" ${t === chosen ? "selected" : ""}>${clock(t)}</option>`).join("");
+    dlg.innerHTML = `<form data-form="block" novalidate><h3>חסימת שעות · ${longDate(owner.date)}</h3>
+      <div class="field"><label for="d-staff">למי</label><select id="d-staff"><option value="all">כל הצוות</option>${staffOptions}</select></div>
+      <label class="check"><input type="checkbox" id="d-all"> כל היום (חופש)</label>
+      <div class="two"><div class="field"><label for="d-from">משעה</label><select id="d-from">${options(h.open)}</select></div>
+      <div class="field"><label for="d-to">עד שעה</label><select id="d-to">${options(h.close)}</select></div></div>
+      ${foot("חסימה")}</form>`;
+  }
+  dlg.showModal();
+}
+function fillTimes() {
+  const service = serviceById($("#d-service").value), staffId = $("#d-staff").value, h = hoursFor(owner.date);
+  const times = [];
+  if (h) for (let t = h.open; t + service.minutes <= h.close; t += STEP) if (staffIsFree(owner.date, staffId, t, service.minutes, true)) times.push(t);
+  $("#d-time").innerHTML = times.map(t => `<option value="${t}">${clock(t)}</option>`).join("") || '<option value="">אין שעה פנויה</option>';
+}
+function submitDialog(e) {
+  e.preventDefault();
+  const kind = e.target.dataset.form, err = $("[data-derr]");
+  err.textContent = "";
+  if (kind === "add") {
+    const name = $("#d-name").value.trim(), phone = $("#d-phone").value.trim(), time = $("#d-time").value;
+    if (!time) { err.textContent = "אין שעה פנויה לשירות הזה. בחרו שירות, איש צוות או יום אחר."; return; }
+    if (name.length < 2) { err.textContent = "נא לכתוב את שם הלקוח."; return; }
+    if (phone && !validPhone(phone)) { err.textContent = "הטלפון לא נראה תקין."; return; }
+    addAppointment({ date: owner.date, start: Number(time), staffId: $("#d-staff").value, serviceId: $("#d-service").value, name, phone, source: "manual" });
+  } else {
+    const h = hoursFor(owner.date);
+    if (!h) { err.textContent = "העסק כבר סגור ביום הזה."; return; }
+    const whole = $("#d-all").checked;
+    const start = whole ? h.open : Number($("#d-from").value), end = whole ? h.close : Number($("#d-to").value);
+    if (end <= start) { err.textContent = "שעת הסיום צריכה להיות אחרי שעת ההתחלה."; return; }
+    const staffId = $("#d-staff").value;
+    const clash = state.appointments.filter(a => a.date === owner.date && a.status === "booked" && (staffId === "all" || a.staffId === staffId) && overlaps(start, end - start, a.start, a.minutes)).length;
+    if (clash) { err.textContent = `יש ${clash === 1 ? "תור אחד" : clash + " תורים"} בשעות האלה. קודם צריך לבטל או להזיז.`; return; }
+    state.blocks.push({ id: uid(), date: owner.date, staffId, start, end });
+  }
+  save();
+  $("[data-dialog]").close();
+  renderOwner();
+}
+
+// ---------- מעבר בין מסכים ----------
+let view = "book";
+function show(v) {
+  view = v;
+  pendingCancel = null;
+  $$("[data-view]").forEach(el => { el.hidden = el.dataset.view !== v; });
+  $("[data-tabs]").hidden = v === "owner";
+  $$("[data-tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === v)));
+  $("[data-role]").textContent = v === "owner" ? "חזרה ללקוח" : "כניסת בעל העסק";
+  render();
+}
+function render() {
+  renderCount();
+  if (view === "owner") return renderOwner();
+  if (view === "mine") return renderMine();
+  renderServices(); renderStaff(); renderDays(); renderSlots();
+}
+function resetFlow() {
+  $("[data-done]").hidden = true;
+  $("[data-flow]").hidden = false;
+  sel.time = null;
+}
+
+function onClick(e) {
+  const t = e.target.closest("button, a");
+  if (!t) return;
+  const d = t.dataset;
+  if (d.service) { sel.service = d.service; renderServices(); renderDays(); renderSlots(); }
+  else if (d.staffId) { sel.staff = d.staffId; renderStaff(); renderSlots(); }
+  else if (d.date) { sel.date = d.date; sel.time = null; const x = $("[data-days]").scrollLeft; renderDays(); $("[data-days]").scrollLeft = x; renderSlots(); }
+  else if (d.jump) { sel.date = d.jump; sel.time = null; renderDays(); renderSlots(); }
+  else if (d.time) { sel.time = Number(d.time); renderSlots(); $("[data-details]").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+  else if (d.ics) downloadIcs(state.appointments.find(a => a.id === d.ics));
+  else if (t.hasAttribute("data-again") || t.hasAttribute("data-go-book")) { resetFlow(); show("book"); }
+  else if (d.tab) { if (d.tab === "book") resetFlow(); show(d.tab); }
+  else if (t.hasAttribute("data-role")) { resetFlow(); show(view === "owner" ? "book" : "owner"); window.scrollTo(0, 0); }
+  else if (d.cancel) { pendingCancel = d.cancel; render(); }
+  else if (t.hasAttribute("data-cancel-no")) { pendingCancel = null; render(); }
+  else if (d.cancelYes) { state.appointments.find(a => a.id === d.cancelYes).status = "cancelled"; pendingCancel = null; save(); render(); }
+  else if (d.status) { state.appointments.find(a => a.id === d.id).status = d.status; save(); renderOwner(); }
+  else if (d.shift) { owner.date = addDays(owner.date, Number(d.shift)); renderOwner(); }
+  else if (d.ownerStaff) { owner.staff = d.ownerStaff; renderOwner(); }
+  else if (d.open) openDialog(d.open);
+  else if (t.hasAttribute("data-close")) $("[data-dialog]").close();
+  else if (d.unblock) { state.blocks = state.blocks.filter(b => b.id !== d.unblock); save(); renderOwner(); }
+  else if (t.hasAttribute("data-reset")) { localStorage.removeItem(KEY); state = load(); seed(); renderOwner(); }
+}
+
+function init() {
+  document.body.dataset.biz = BIZ_ID;
+  document.title = `${BIZ.name} · קביעת תור (הדגמה)`;
+  $("[data-name]").textContent = BIZ.name;
+  $("[data-tagline]").textContent = BIZ.tagline;
+  $("[data-mark]").textContent = BIZ.letter;
+  $("[data-theme]").content = BIZ.themeColor;
+  $("[data-manifest]").href = `manifest-${BIZ_ID}.json`;
+  $("[data-icon]").href = `icons/${BIZ_ID}-192.png`;
+  $("[data-touch]").href = `icons/${BIZ_ID}-180.png`;
+  $(`[data-biz-link="${BIZ_ID}"]`).setAttribute("aria-current", "page");
+  seed();
+  sel.date = firstOpenDate(sel.service, sel.staff, now().date) || now().date;
+
+  document.addEventListener("click", onClick);
+  document.addEventListener("submit", e => { if (e.target.matches("[data-book-form]")) submitBooking(e); else if (e.target.dataset.form) submitDialog(e); });
+  document.addEventListener("change", e => { if (e.target.id === "d-service" || (e.target.id === "d-staff" && $("#d-time"))) fillTimes(); });
+  // שתי לשוניות פתוחות (לקוח ובעל עסק) מתעדכנות יחד
+  window.addEventListener("storage", e => { if (e.key === KEY) { state = load(); render(); } });
+  show(location.hash === "#owner" ? "owner" : "book");
+}
+init();
+</script>
+</body>
+</html>

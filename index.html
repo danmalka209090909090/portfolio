@@ -123,6 +123,20 @@
   .steps h3 { font-size: 19px; margin-bottom: 6px; }
   .steps p { color: var(--muted); font-size: 15px; }
 
+  /* הדוגמאות הן טעימה + אפליקציית תורים */
+  .taste { margin-top: 30px; padding: 34px; border-radius: 24px; border: 1px solid rgba(212, 168, 75, 0.4); background: linear-gradient(135deg, rgba(212, 168, 75, 0.12), var(--surface) 60%); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px 40px; }
+  .taste h3 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 8px; }
+  .taste p { color: var(--muted); max-width: 660px; font-size: 18px; }
+  .taste p strong { color: var(--text); }
+  .appbox { margin-top: 72px; display: grid; grid-template-columns: minmax(0, 1fr) 516px; gap: 40px; align-items: center; }
+  .appbox h2 { font-size: clamp(32px, 4.4vw, 46px); margin: 10px 0 14px; }
+  .appbox > div > p { color: var(--muted); font-size: 18px; }
+  .appbox .incl { margin: 18px 0 0; }
+  .appbox .cta-row { margin-top: 24px; }
+  .appbox .fine { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .phones { display: flex; justify-content: center; gap: 16px; height: 520px; overflow: hidden; }
+  .phones .phone:last-child { margin-top: 36px; }
+
   /* מה יש בכל אתר */
   .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
   .feature { padding: 28px; background: var(--bg); }
@@ -200,6 +214,7 @@
     .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .prices, .price-notes { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-inline: auto; }
+    .appbox { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 860px) {
     .links, .nav-cta { display: none; }
@@ -217,6 +232,8 @@
     .f1 { right: 8px; }
     .f2 { left: 4px; bottom: 0; }
     .f3 { display: none; }
+    .taste { padding: 24px; }
+    .phones .phone:last-child { display: none; }
     .facts { gap: 20px; }
     .cta-row .btn { flex: 1 1 100%; }
     .lead { font-size: 18px; }
@@ -302,12 +319,12 @@
     <div class="wrap">
       <div class="sec-head">
         <div><span class="eyebrow">עבודות לדוגמה</span><h2 class="display">ככה זה נראה בטלפון</h2></div>
-        <p>שלושה אתרים שבנינו לעסקים בדויים, כדי להראות מה אפשר לעשות. כל מה שתראו בהם עובד באמת.</p>
+        <p>שלושה אתרים שבנינו לעסקים בדויים, כדי להראות יכולות. העסק שלכם יקבל עיצוב משלו.</p>
       </div>
       <div class="works">
         <a class="work" href="barbershop/">
           <div class="work-top" style="--c:#1B1712">
-            <div class="phone"><div class="screen"><iframe src="barbershop/" loading="lazy" tabindex="-1" aria-hidden="true" title="תצוגה מקדימה: מספרה"></iframe></div></div>
+            <div class="phone"><div class="screen"><iframe scrolling="no" src="barbershop/" loading="lazy" tabindex="-1" aria-hidden="true" title="תצוגה מקדימה: מספרה"></iframe></div></div>
           </div>
           <div class="work-body">
             <span class="tag">מספרה</span>
@@ -318,7 +335,7 @@
         </a>
         <a class="work" href="pizzeria/">
           <div class="work-top" style="--c:#3A1D16">
-            <div class="phone"><div class="screen"><iframe src="pizzeria/" loading="lazy" tabindex="-1" aria-hidden="true" title="תצוגה מקדימה: פיצרייה"></iframe></div></div>
+            <div class="phone"><div class="screen"><iframe scrolling="no" src="pizzeria/" loading="lazy" tabindex="-1" aria-hidden="true" title="תצוגה מקדימה: פיצרייה"></iframe></div></div>
           </div>
           <div class="work-body">
             <span class="tag">פיצרייה</span>
@@ -329,7 +346,7 @@
         </a>
         <a class="work" href="trainer/">
           <div class="work-top" style="--c:#1F2410">
-            <div class="phone"><div class="screen"><iframe src="trainer/" loading="lazy" tabindex="-1" aria-hidden="true" title="תצוגה מקדימה: מאמן כושר"></iframe></div></div>
+            <div class="phone"><div class="screen"><iframe scrolling="no" src="trainer/" loading="lazy" tabindex="-1" aria-hidden="true" title="תצוגה מקדימה: מאמן כושר"></iframe></div></div>
           </div>
           <div class="work-body">
             <span class="tag">מאמן כושר</span>
@@ -338,6 +355,36 @@
             <span class="more">לצפייה באתר ←</span>
           </div>
         </a>
+      </div>
+      <div class="taste">
+        <div>
+          <h3 class="display">הדוגמאות הן רק טעימה.</h3>
+          <p>בנינו אותן כדי להראות מה אנחנו יודעים לעשות. <strong>העסק שלכם לא יקבל העתק שלהן:</strong> הוא יקבל עיצוב משלו, מושקע יותר, עם הצבעים, התמונות והאופי שלכם. מעצבים לפי מה שאתם רוצים, ומסכמים מראש מה נכנס ובכמה.</p>
+        </div>
+        <a class="btn btn-gold" href="request/">ספרו לנו מה אתם רוצים ←</a>
+      </div>
+
+      <div class="appbox" id="booking">
+        <div>
+          <span class="eyebrow">חדש · אפליקציית תורים</span>
+          <h2 class="display">הלקוחות קובעים לבד. אתם רואים יומן.</h2>
+          <p>למספרות, לסטודיו לציפורניים ולכל מי שעובד לפי תורים. הלקוח בוחר שירות, איש צוות ושעה פנויה, ואתם מנהלים הכול מהטלפון.</p>
+          <ul class="incl">
+            <li>מוצגות רק שעות פנויות</li>
+            <li>יומן יומי, הוספת תור ידני וחסימת שעות</li>
+            <li>תזכורת ללקוח בוואטסאפ בלחיצה</li>
+            <li>נשמרת במסך הבית כמו אפליקציה</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-gold" href="booking/?biz=barber">לנסות: מספרה ←</a>
+            <a class="btn btn-ghost" href="booking/?biz=nails">לנסות: ציפורניים ←</a>
+          </div>
+          <p class="fine">זו הדגמה: התורים נשמרים רק בדפדפן שלכם. לעסק אמיתי מחברים אותה למסד נתונים משותף ולהתחברות של בעל העסק.</p>
+        </div>
+        <div class="phones" aria-hidden="true">
+          <div class="phone"><div class="screen"><iframe scrolling="no" src="booking/?biz=barber" loading="lazy" tabindex="-1" title="תצוגה מקדימה: תורים למספרה"></iframe></div></div>
+          <div class="phone"><div class="screen"><iframe scrolling="no" src="booking/?biz=nails" loading="lazy" tabindex="-1" title="תצוגה מקדימה: תורים לציפורניים"></iframe></div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -476,7 +523,7 @@
         <details><summary>כמה זמן לוקח?</summary><p>דמו ראשון מגיע בדרך כלל תוך כמה ימים מהשאלון. אחרי שמאשרים ומתקנים יחד, האתר עולה לאוויר.</p></details>
         <details><summary>צריך לשלם על אחסון?</summary><p>לא. האתר מאוחסן בשירות אחסון חינמי, אז אין תשלום חודשי על אחסון. אם תרצו כתובת משלכם (למשל שם-העסק.co.il), צריך לקנות דומיין בתשלום שנתי, ונעזור לכם בזה.</p></details>
         <details><summary>אפשר לעדכן את האתר אחר כך?</summary><p>כן. שולחים לנו מה השתנה, מחיר, שעות או מנה חדשה, ואנחנו מעדכנים.</p></details>
-        <details><summary>העסקים בדוגמאות אמיתיים?</summary><p>לא. אלה עסקים בדויים שבנינו כדי להראות מה אפשר לעשות. אבל כל מה שרואים בהם עובד באמת: הזמנות, סל, שאלון וסטטוס "פתוח עכשיו".</p></details>
+        <details><summary>העסקים בדוגמאות אמיתיים?</summary><p>לא. אלה עסקים בדויים שבנינו כדי להראות מה אפשר לעשות. הם מראים יכולות: הזמנות, סל, שאלון וסטטוס "פתוח עכשיו". האתר שלכם יעוצב במיוחד עבורכם, לפי מה שתבקשו.</p></details>
       </div>
     </div>
   </section>
