@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@700;900&family=Sora:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Sora:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #100E0B; --surface: #1A1712; --surface-2: #26221B; --line: #37322A;
@@ -18,7 +18,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; }
-  body { font-family: 'Assistant', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
+  body { font-family: 'Rubik', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
   a { color: inherit; }
   button, input, select, textarea { font: inherit; color: inherit; }
   [hidden] { display: none !important; }
@@ -34,7 +34,7 @@
   .back { display: inline-flex; gap: 6px; color: var(--muted); text-decoration: none; font-size: 15px; }
   .back:hover { color: var(--gold); }
   .eyebrow { color: var(--gold); font-weight: 700; font-size: 14px; letter-spacing: .06em; margin-top: 36px; }
-  h1 { text-wrap: balance; font-family: 'Frank Ruhl Libre', serif; font-weight: 900; font-size: clamp(42px, 8vw, 72px); line-height: 1.02; margin: 14px 0 18px; }
+  h1 { text-wrap: balance; font-family: 'Rubik', sans-serif; font-weight: 800; font-size: clamp(34px, 6.4vw, 56px); line-height: 1.12; margin: 14px 0 18px; }
   .lead { color: var(--muted); font-size: 18px; max-width: 600px; }
   .perks { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: 14px; color: var(--muted); }
   .perks span::before { content: "✓"; color: var(--gold); font-weight: 700; margin-left: 6px; }
@@ -49,7 +49,7 @@
   .stepper li.is-done::before, .stepper li.is-current::before { background: var(--gold); }
   .stepper li.is-current { color: var(--text); font-weight: 700; }
 
-  .step-title { font-family: 'Frank Ruhl Libre', serif; font-weight: 900; font-size: 28px; line-height: 1.2; }
+  .step-title { font-family: 'Rubik', sans-serif; font-weight: 800; font-size: 28px; line-height: 1.2; }
   .step-sub { color: var(--muted); font-size: 15px; margin: 4px 0 22px; }
   .fields { display: grid; gap: 18px; }
   .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
@@ -118,7 +118,7 @@
 
   .done { text-align: center; padding: 44px 30px; }
   .done-mark { width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center; background: rgba(127, 212, 155, 0.12); color: var(--ok); font-size: 34px; font-weight: 700; }
-  .done h2 { font-family: 'Frank Ruhl Libre', serif; font-weight: 900; font-size: 32px; }
+  .done h2 { font-family: 'Rubik', sans-serif; font-weight: 800; font-size: 32px; }
   .done p { color: var(--muted); margin-top: 8px; }
   .req-id { display: inline-block; margin-top: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); font-weight: 700; direction: ltr; }
   .done .actions { justify-content: center; }
@@ -153,8 +153,8 @@
   .card :focus-visible { outline-color: var(--text); }
   .card input:focus, .card textarea:focus { border-color: var(--text); box-shadow: 0 0 0 1px var(--text); }
   .card ::placeholder { color: #8B8272; }
-  .step-title { font-size: 34px; }
-  @media (max-width: 600px) { .card { padding: 24px 18px; border-radius: 22px; } .step-title { font-size: 28px; } }
+  .step-title { font-size: 28px; }
+  @media (max-width: 600px) { .card { padding: 24px 18px; border-radius: 22px; } .step-title { font-size: 24px; } }
 </style>
 </head>
 <body>
