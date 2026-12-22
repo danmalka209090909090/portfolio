@@ -91,6 +91,12 @@
   .fan:hover .p3 { transform: rotate(11deg) translateX(14px) scale(.88); }
   .fan-link { position: absolute; inset: 0; z-index: 4; border-radius: 40px; }
 
+  /* סרטון הסבר */
+  .intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 56px; align-items: center; }
+  .intro-grid h2 { font-size: clamp(34px, 4.6vw, 58px); margin-bottom: 20px; }
+  .intro-grid p { font-size: 19px; color: var(--muted-d); max-width: 390px; }
+  .intro-grid video { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 28px; border: 1px solid var(--line-d); background: var(--ink); }
+
   /* פס סוגי עסקים */
   .marquee { background: var(--gold); color: var(--ink); overflow: hidden; direction: ltr; padding: 14px 0; }
   .marquee div { display: flex; width: max-content; animation: run 34s linear infinite; }
@@ -213,7 +219,8 @@
   .mbar .btn { width: 100%; min-height: 52px; }
 
   @media (max-width: 1060px) {
-    .hero-grid, .about, .quiz-cta, .taste { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid, .about, .quiz-cta, .taste, .intro-grid { grid-template-columns: minmax(0, 1fr); }
+    .intro-grid { gap: 32px; max-width: 568px; }
     .hero-grid { gap: 56px; }
     .appbox { grid-template-columns: minmax(0, 1fr); }
     .works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -312,6 +319,18 @@
   </section>
 
   <div class="marquee" aria-hidden="true"><div><span>מספרות</span><span>ציפורניים ויופי</span><span>פיצריות</span><span>מאמני כושר</span><span>קליניקות</span><span>בתי קפה</span><span>בעלי מקצוע</span><span>מספרות</span><span>ציפורניים ויופי</span><span>פיצריות</span><span>מאמני כושר</span><span>קליניקות</span><span>בתי קפה</span><span>בעלי מקצוע</span></div></div>
+
+  <section id="video">
+    <div class="wrap intro-grid">
+      <div>
+        <h2>כל הסיפור בחצי דקה</h2>
+        <p>מה אנחנו בונים, איך זה עובד וכמה זה עולה. בלי קול, אז אפשר לצפות בכל מקום.</p>
+      </div>
+      <video controls playsinline preload="none" width="720" height="720" poster="assets/intro-poster.jpg" aria-label="סרטון הסבר על Dan Studio">
+        <source src="assets/intro.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
 
   <section id="work">
     <div class="wrap">
